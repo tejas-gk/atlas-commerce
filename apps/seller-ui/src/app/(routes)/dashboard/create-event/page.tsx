@@ -129,7 +129,7 @@ const Page = () => {
     <form className="w-full pb-8" onSubmit={handleSubmit(onSubmit)}>
       <div className="seller-page-header mb-6">
         <div>
-          <h2 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Create Event</h2>
+          <h2 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">Create Event</h2>
           <BreadCrumbs title="Create Event" />
         </div>
         <button
@@ -175,12 +175,12 @@ const Page = () => {
           <div className="seller-panel w-full rounded-[30px] p-5">
             <div className="w-full flex gap-6">
               <div className="w-2/4">
-                <label className="mb-1 block font-semibold text-[#556244]">
+                <label className="mb-1 block font-semibold text-[#55515f]">
                   Product Title *
                 </label>
                 <Input
                   placeholder="Enter product title"
-                  className="rounded-2xl border-[#dde1bc] bg-white"
+                  className="rounded-2xl border-[#e8e7ec] bg-white"
                   {...register("title", { required: "Title is required" })}
                 />
                 {errors.title && (
@@ -190,12 +190,12 @@ const Page = () => {
                 )}
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Short Description * (Max 150 words)
                   </label>
                   <textarea
                     rows={7}
-                    className="w-full rounded-[20px] border border-[#dde1bc] bg-white p-3 text-[#17320f] outline-none"
+                    className="w-full rounded-[20px] border border-[#e8e7ec] bg-white p-3 text-[#242329] outline-none"
                     placeholder="Enter product description for quick view"
                     {...register("short_description", {
                       required: "Description is required",
@@ -216,12 +216,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Tags *
                   </label>
                   <Input
                     placeholder="apple,flagship"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("tags", {
                       required: "Seperate related products tags with a coma,",
                     })}
@@ -234,12 +234,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Starting Date *
                   </label>
                   <input
                     type="date"
-                    className="w-full rounded-2xl border border-[#dde1bc] bg-white p-2.5 text-[#17320f] outline-none"
+                    className="w-full rounded-2xl border border-[#e8e7ec] bg-white p-2.5 text-[#242329] outline-none"
                     {...register("starting_date", {
                       required: "Starting Date is required!",
                     })}
@@ -248,12 +248,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Warranty *
                   </label>
                   <Input
                     placeholder="1 Year / No Warranty"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("warranty", {
                       required: "Warranty is required!",
                     })}
@@ -267,12 +267,12 @@ const Page = () => {
 
                 <div className="mt-2">
                   <div className="relative">
-                    <label className="mb-1 block font-semibold text-[#556244]">
+                    <label className="mb-1 block font-semibold text-[#55515f]">
                       Slug *
                     </label>
                     <Input
                       placeholder="product_slug"
-                      className="rounded-2xl border-[#dde1bc] bg-white pr-10"
+                      className="rounded-2xl border-[#e8e7ec] bg-white pr-10"
                       onChange={(e: React.ChangeEvent<HTMLInputElement>) => {
                         setSlugValue(e.target.value);
                         setValue("slug", e.target.value);
@@ -339,12 +339,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Brand
                   </label>
                   <Input
                     placeholder="Apple"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("brand")}
                   />
                   {errors.tags && (
@@ -367,7 +367,7 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Cash On Delivery *
                   </label>
                   <select
@@ -375,7 +375,7 @@ const Page = () => {
                       required: "Cash on Delivery is required",
                     })}
                     defaultValue="yes"
-                    className="w-full rounded-2xl border border-[#dde1bc] bg-white p-2.5 text-[#17320f] outline-none"
+                    className="w-full rounded-2xl border border-[#e8e7ec] bg-white p-2.5 text-[#242329] outline-none"
                   >
                     <option value="yes" className="bg-white">
                       Yes
@@ -392,7 +392,7 @@ const Page = () => {
                 </div>
               </div>
               <div className="w-2/4">
-                <label className="mb-1 block font-semibold text-[#556244]">
+                <label className="mb-1 block font-semibold text-[#55515f]">
                   Category *
                 </label>
                 {isLoading ? (
@@ -407,7 +407,7 @@ const Page = () => {
                     render={({ field }) => (
                       <select
                         {...field}
-                        className="w-full rounded-2xl border border-[#dde1bc] bg-white p-2.5 text-[#17320f] outline-none"
+                        className="w-full rounded-2xl border border-[#e8e7ec] bg-white p-2.5 text-[#242329] outline-none"
                       >
                         <option value="" className="bg-white">
                           Select Category
@@ -432,7 +432,7 @@ const Page = () => {
                 )}
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Subcategory *
                   </label>
                   <Controller
@@ -442,7 +442,7 @@ const Page = () => {
                     render={({ field }) => (
                       <select
                         {...field}
-                        className="w-full rounded-2xl border border-[#dde1bc] bg-white p-2.5 text-[#17320f] outline-none"
+                        className="w-full rounded-2xl border border-[#e8e7ec] bg-white p-2.5 text-[#242329] outline-none"
                       >
                         <option value="" className="bg-white">
                           Select Subcategory
@@ -467,7 +467,7 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Detailed Description * (Min 100 words)
                   </label>
                   <Controller
@@ -491,12 +491,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Ending Date *
                   </label>
                   <input
                     type="date"
-                    className="w-full rounded-2xl border border-[#dde1bc] bg-white p-2.5 text-[#17320f] outline-none"
+                    className="w-full rounded-2xl border border-[#e8e7ec] bg-white p-2.5 text-[#242329] outline-none"
                     {...register("ending_date", {
                       required: "Ending Date is required!",
                     })}
@@ -505,12 +505,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Video URL
                   </label>
                   <Input
                     placeholder="https://www.youtube.com/embed/xyz123"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("video_url", {
                       pattern: {
                         value:
@@ -528,12 +528,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Regular Price
                   </label>
                   <Input
                     placeholder="20$"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("regular_price", {
                       valueAsNumber: true,
                       min: { value: 1, message: "Price must be at least 1" },
@@ -549,12 +549,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Sale Price *
                   </label>
                   <Input
                     placeholder="15$"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("sale_price", {
                       required: "Sale Price is required",
                       valueAsNumber: true,
@@ -576,12 +576,12 @@ const Page = () => {
                 </div>
 
                 <div className="mt-2">
-                  <label className="mb-1 block font-semibold text-[#556244]">
+                  <label className="mb-1 block font-semibold text-[#55515f]">
                     Stock *
                   </label>
                   <Input
                     placeholder="100"
-                    className="rounded-2xl border-[#dde1bc] bg-white"
+                    className="rounded-2xl border-[#e8e7ec] bg-white"
                     {...register("stock", {
                       required: "Stock is required!",
                       valueAsNumber: true,
@@ -623,8 +623,8 @@ const Page = () => {
                           key={code.id}
                           type="button"
                           className={`rounded-xl border px-3 py-1 text-sm font-semibold ${watch("discountCodes")?.includes(code.id)
-                            ? "bg-lime-500 text-white border-lime-500"
-                            : "bg-white text-[#5f6e43] border-[#dde1bc] hover:bg-[#f7f8ea]"
+                            ? "bg-violet-500 text-white border-lime-500"
+                            : "bg-white text-[#5f6e43] border-[#e8e7ec] hover:bg-[#f6f5f8]"
                             }`}
                           onClick={() => {
                             const currentSelection = watch("discountCodes") || [];

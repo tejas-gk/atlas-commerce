@@ -125,7 +125,7 @@ const ImageEditModal = ({ editType, onClose }: ImageEditModalProps) => {
 
   return (
     <div className="fixed top-0 left-0 w-full h-full flex items-center justify-center bg-black bg-opacity-60 z-50">
-      <div className="bg-white p-6 rounded-lg w-[450px] text-[#17320f] shadow-lg">
+      <div className="bg-white p-6 rounded-lg w-[450px] text-[#242329] shadow-lg">
         {/* Modal Header */}
         <div className="flex justify-between items-center pb-3 mb-4">
           <h2 className="text-lg font-semibold">
@@ -136,13 +136,13 @@ const ImageEditModal = ({ editType, onClose }: ImageEditModalProps) => {
 
         {/* Upload Section */}
         {!previewUrl ? (
-          <label className="flex flex-col items-center gap-2 p-6 border border-[#dde1bc] rounded-md cursor-pointer hover:bg-[#f7f8ea] h-[220px] justify-center">
+          <label className="flex flex-col items-center gap-2 p-6 border border-[#e8e7ec] rounded-md cursor-pointer hover:bg-[#f6f5f8] h-[220px] justify-center">
             {uploading ? (
-              <Loader size={30} className="animate-spin text-[#687259]" />
+              <Loader size={30} className="animate-spin text-[#74727d]" />
             ) : (
               <>
                 <UploadCloud size={30} />
-                <p className="text-[#687259]">Click to upload</p>
+                <p className="text-[#74727d]">Click to upload</p>
               </>
             )}
             <input
@@ -153,10 +153,10 @@ const ImageEditModal = ({ editType, onClose }: ImageEditModalProps) => {
             />
           </label>
         ) : (
-          <div className="relative w-full h-[250px] rounded-md overflow-hidden border border-[#dde1bc]">
+          <div className="relative w-full h-[250px] rounded-md overflow-hidden border border-[#e8e7ec]">
             {uploading ? (
               <div className="flex items-center justify-center h-full">
-                <Loader size={30} className="animate-spin text-[#687259]" />
+                <Loader size={30} className="animate-spin text-[#74727d]" />
               </div>
             ) : (
               <Image
@@ -172,7 +172,7 @@ const ImageEditModal = ({ editType, onClose }: ImageEditModalProps) => {
         {/* Editing Options */}
         {imageUrl && (
           <div className="mt-4 space-y-2">
-            <h3 className="text-[#17320f] text-sm font-semibold">
+            <h3 className="text-[#242329] text-sm font-semibold">
               AI Enhancements
             </h3>
             <div className="grid grid-cols-2 gap-3 max-h-[250px] overflow-y-auto">
@@ -181,7 +181,7 @@ const ImageEditModal = ({ editType, onClose }: ImageEditModalProps) => {
                   key={effect}
                   className={`p-2 rounded-md flex items-center gap-2 ${activeEffect === effect
                     ? " text-white"
-                    : "bg-[#f7f8ea] hover:bg-[#eef0d5] text-[#17320f]"
+                    : "bg-[#f6f5f8] hover:bg-[#eef0d5] text-[#242329]"
                     }`}
                   onClick={() => applyTransformation(effect)}
                   disabled={processing}

@@ -496,6 +496,13 @@ const sidebarMenuButtonVariants = cva(
 
   data-[active=true]:[&_svg]:text-[#00a76f]
   `,
+  {
+    variants: {
+      variant: { default: "", outline: "border border-sidebar-border bg-background" },
+      size: { default: "h-10 text-sm", sm: "h-8 text-xs", lg: "h-12 text-sm" },
+    },
+    defaultVariants: { variant: "default", size: "default" },
+  },
 )
 
 function SidebarMenuButton({

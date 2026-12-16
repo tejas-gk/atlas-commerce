@@ -11,17 +11,17 @@ const DeleteConfirmationModal = ({
     <div className="fixed top-0 left-0 w-full h-full bg-black bg-opacity-50 flex items-center justify-center">
       <div className="bg-white p-6 rounded-lg md:w-[450px] shadow-lg">
         {/* Header */}
-        <div className="flex justify-between items-center border-b border-[#dde1bc] pb-3">
-          <h3 className="text-xl text-[#17320f]">Delete Product</h3>
-          <button onClick={onClose} className="text-[#687259] hover:text-[#17320f]">
+        <div className="flex justify-between items-center border-b border-[#e8e7ec] pb-3">
+          <h3 className="text-xl text-[#242329]">Delete Product</h3>
+          <button onClick={onClose} className="text-[#74727d] hover:text-[#242329]">
             <X size={22} />
           </button>
         </div>
 
         {/* Body */}
-        <p className="text-[#556244] mt-4">
+        <p className="text-[#55515f] mt-4">
           Are you sure you want to delete{" "}
-          <span className="font-semibold text-[#17320f]">{product.title}</span>?
+          <span className="font-semibold text-[#242329]">{product.title}</span>?
           <br />
           This product will be moved to a **delete state** and permanently
           removed **after 24 hours**. You can recover it within this time.
@@ -31,7 +31,7 @@ const DeleteConfirmationModal = ({
         <div className="flex justify-end gap-3 mt-6">
           <button
             onClick={onClose}
-            className="bg-[#f7f8ea] hover:bg-[#eef0d5] px-4 py-2 rounded-md text-[#17320f] border border-[#dde1bc] transition"
+            className="bg-[#f6f5f8] hover:bg-[#eef0d5] px-4 py-2 rounded-md text-[#242329] border border-[#e8e7ec] transition"
           >
             Cancel
           </button>

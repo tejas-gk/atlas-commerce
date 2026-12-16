@@ -7,17 +7,13 @@ import {
   flexRender,
   type ColumnDef,
 } from "@tanstack/react-table";
-import {
-  Search,
-  Eye,
-  Download,
-  Package,
-} from "lucide-react";
+import { Search, Eye, Download, Package } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import axiosInstance from "@/utils/axiosInstance";
 import Link from "next/link";
 import useSeller from "@/hooks/useSeller";
 import { Input } from "@workspace/ui/components/input";
+import { exportCsv } from "@workspace/ui/lib/export-csv";
 import { Card } from "@workspace/ui/components/card";
 import { Button } from "@workspace/ui/components/button";
 
@@ -26,83 +22,37 @@ const fetchOrders = async () => {
   return res.data.orders ?? [];
 };
 
-const KPI_CARDS = [
-  {
-    label: "Total Orders",
-    value: "124",
-    badge: "+10 this month",
-    positive: true,
-    spark: [40, 55, 48, 70, 60, 80, 75, 95, 88, 110],
-  },
-  {
-    label: "Total Revenue",
-    value: "$12,480",
-    badge: "+5.2% vs last month",
-    positive: true,
-    spark: [30, 42, 38, 55, 50, 65, 60, 78, 72, 90],
-  },
-  {
-    label: "Pending",
-    value: "8",
-    badge: "−2 since yesterday",
-    positive: false,
-    spark: [18, 22, 30, 26, 20, 15, 18, 12, 10, 8],
-  },
-  {
-    label: "Delivered",
-    value: "103",
-    badge: "+8 this week",
-    positive: true,
-    spark: [50, 60, 55, 72, 68, 80, 78, 92, 88, 103],
-  },
+const STATUS_TABS = [
+  "All",
+  "Pending",
+  "Processing",
+  "Shipped",
+  "Delivered",
+  "Cancelled",
 ];
 
-/** Inline SVG sparkline — no deps, no axes, clean trend line */
-function Sparkline({ data, positive }: { data: number[]; positive: boolean }) {
-  const W = 80;
-  const H = 36;
-  const min = Math.min(...data);
-  const max = Math.max(...data);
-  const range = max - min || 1;
-  const pts = data
-    .map((v, i) => {
-      const x = (i / (data.length - 1)) * W;
-      const y = H - ((v - min) / range) * H;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
-    .join(" ");
-  const color = positive ? "#22c55e" : "#f97316";
-  return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} fill="none">
-      <polyline points={pts} stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-const STATUS_TABS = ["All", "Pending", "Processing", "Shipped", "Delivered", "Cancelled"];
-
 const STATUS_STYLES: Record<string, string> = {
-  Pending:    "bg-amber-500/10 text-amber-700 border border-amber-200/80",
+  Pending: "bg-amber-500/10 text-amber-700 border border-amber-200/80",
   Processing: "bg-blue-500/10 text-blue-700 border border-blue-200/80",
-  Shipped:    "bg-violet-500/10 text-violet-700 border border-violet-200/80",
-  Delivered:  "bg-emerald-500/10 text-emerald-700 border border-emerald-200/80",
-  Paid:       "bg-emerald-500/10 text-emerald-700 border border-emerald-200/80",
-  Cancelled:  "bg-red-500/10 text-red-600 border border-red-200/80",
-  Refunded:   "bg-slate-500/10 text-slate-600 border border-slate-200/80",
+  Shipped: "bg-violet-500/10 text-violet-700 border border-violet-200/80",
+  Delivered: "bg-emerald-500/10 text-emerald-700 border border-emerald-200/80",
+  Paid: "bg-emerald-500/10 text-emerald-700 border border-emerald-200/80",
+  Cancelled: "bg-red-500/10 text-red-600 border border-red-200/80",
+  Refunded: "bg-slate-500/10 text-slate-600 border border-slate-200/80",
 };
 
 const STATUS_DOTS: Record<string, string> = {
-  Pending:    "bg-amber-400",
+  Pending: "bg-amber-400",
   Processing: "bg-blue-400",
-  Shipped:    "bg-violet-400",
-  Delivered:  "bg-emerald-400",
-  Paid:       "bg-emerald-400",
-  Cancelled:  "bg-red-400",
-  Refunded:   "bg-slate-400",
+  Shipped: "bg-violet-400",
+  Delivered: "bg-emerald-400",
+  Paid: "bg-emerald-400",
+  Cancelled: "bg-red-400",
+  Refunded: "bg-slate-400",
 };
 
 const AVATAR_PALETTE = [
-  "bg-lime-500",
+  "bg-violet-500",
   "bg-emerald-500",
   "bg-blue-500",
   "bg-violet-500",
@@ -129,12 +79,56 @@ export default function OrdersPage() {
   const [globalFilter, setGlobalFilter] = useState("");
   const [activeTab, setActiveTab] = useState("All");
 
-  const { data: allOrders = [], isLoading } = useQuery({
+  const {
+    data: allOrders = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ["seller-orders", seller?.activeShopId],
     queryFn: fetchOrders,
     staleTime: 1000 * 60 * 5,
     enabled: !!seller?.activeShopId,
   });
+
+  const KPI_CARDS = [
+    {
+      label: "Total orders",
+      value: String(allOrders.length),
+      badge: "All customer orders",
+      positive: true,
+    },
+    {
+      label: "Order value",
+      value: new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+      }).format(
+        allOrders.reduce(
+          (sum: number, o: any) => sum + Number(o.total || 0),
+          0,
+        ),
+      ),
+      badge: "Across all order statuses",
+      positive: true,
+    },
+    {
+      label: "Pending",
+      value: String(
+        allOrders.filter((o: any) => o.status === "Pending").length,
+      ),
+      badge: "Awaiting processing",
+      positive: false,
+    },
+    {
+      label: "Delivered",
+      value: String(
+        allOrders.filter((o: any) => o.status === "Delivered").length,
+      ),
+      badge: "Completed deliveries",
+      positive: true,
+    },
+  ];
 
   const tabCounts = useMemo(() => {
     const map: Record<string, number> = { All: allOrders.length };
@@ -149,111 +143,131 @@ export default function OrdersPage() {
     return allOrders.filter((o: any) => o.status === activeTab);
   }, [allOrders, activeTab]);
 
-  const columns = useMemo<ColumnDef<any>[]>(() => [
-    {
-      id: "customer",
-      header: "Customer",
-      cell: ({ row }: any) => {
-        const name = row.original.user?.name ?? "Guest";
-        const email = row.original.user?.email ?? "";
-        return (
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${avatarBg(name)}`}
+  const columns = useMemo<ColumnDef<any>[]>(
+    () => [
+      {
+        id: "customer",
+        header: "Customer",
+        cell: ({ row }: any) => {
+          const name = row.original.user?.name ?? "Guest";
+          const email = row.original.user?.email ?? "";
+          return (
+            <div className="flex items-center gap-3 min-w-0">
+              <div
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[11px] font-bold text-white ${avatarBg(name)}`}
+              >
+                {getInitials(name)}
+              </div>
+              <div className="min-w-0">
+                <p className="text-sm font-medium text-[#242329] truncate">
+                  {name}
+                </p>
+                {email && (
+                  <p className="text-[11px] text-muted-foreground/50 truncate">
+                    {email}
+                  </p>
+                )}
+              </div>
+            </div>
+          );
+        },
+      },
+      {
+        id: "order",
+        header: "Order ID",
+        cell: ({ row }: any) => (
+          <span className="font-mono text-xs tracking-wide text-[#55515f] bg-[#f3f5e1] px-2 py-1 rounded-lg">
+            #{row.original.id.slice(-8).toUpperCase()}
+          </span>
+        ),
+      },
+      {
+        id: "date",
+        header: "Date",
+        cell: ({ row }: any) => {
+          const d = new Date(row.original.createdAt);
+          return (
+            <div>
+              <p className="text-sm text-[#242329] tabular-nums">
+                {d.toLocaleDateString("en-US", {
+                  month: "short",
+                  day: "numeric",
+                  year: "numeric",
+                })}
+              </p>
+              <p className="text-[11px] text-muted-foreground/40 tabular-nums">
+                {d.toLocaleTimeString("en-US", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                })}
+              </p>
+            </div>
+          );
+        },
+      },
+      {
+        id: "items",
+        header: "Items",
+        cell: ({ row }: any) => {
+          const count = Array.isArray(row.original.items)
+            ? row.original.items.length
+            : (row.original.itemCount ?? "—");
+          return (
+            <span className="text-sm text-muted-foreground tabular-nums">
+              {count === "—"
+                ? "—"
+                : `${count} ${count === 1 ? "item" : "items"}`}
+            </span>
+          );
+        },
+      },
+      {
+        id: "total",
+        header: "Total",
+        cell: ({ row }: any) => {
+          const v = row.original.total;
+          const formatted = typeof v === "number" ? v.toFixed(2) : v;
+          return (
+            <span className="text-sm font-semibold text-[#242329] tabular-nums">
+              ${formatted}
+            </span>
+          );
+        },
+      },
+      {
+        id: "status",
+        header: "Status",
+        cell: ({ row }: any) => {
+          const s: string = row.original.status ?? "Pending";
+          const cls =
+            STATUS_STYLES[s] ??
+            "bg-slate-500/10 text-slate-600 border border-slate-200/80";
+          const dot = STATUS_DOTS[s] ?? "bg-slate-400";
+          return (
+            <span
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${cls}`}
             >
-              {getInitials(name)}
-            </div>
-            <div className="min-w-0">
-              <p className="text-sm font-medium text-[#17320f] truncate">{name}</p>
-              {email && (
-                <p className="text-[11px] text-muted-foreground/50 truncate">{email}</p>
-              )}
-            </div>
-          </div>
-        );
+              <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
+              {s}
+            </span>
+          );
+        },
       },
-    },
-    {
-      id: "order",
-      header: "Order ID",
-      cell: ({ row }: any) => (
-        <span className="font-mono text-xs tracking-wide text-[#556244] bg-[#f3f5e1] px-2 py-1 rounded-lg">
-          #{row.original.id.slice(-8).toUpperCase()}
-        </span>
-      ),
-    },
-    {
-      id: "date",
-      header: "Date",
-      cell: ({ row }: any) => {
-        const d = new Date(row.original.createdAt);
-        return (
-          <div>
-            <p className="text-sm text-[#17320f] tabular-nums">
-              {d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-            </p>
-            <p className="text-[11px] text-muted-foreground/40 tabular-nums">
-              {d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" })}
-            </p>
-          </div>
-        );
+      {
+        id: "actions",
+        header: "",
+        cell: ({ row }: any) => (
+          <Link
+            href={`/order/${row.original.id}`}
+            className="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-muted-foreground/40 transition-all duration-150 hover:border-[#e8e7ec] hover:bg-white hover:text-[#242329] hover:shadow-sm"
+          >
+            <Eye size={14} />
+          </Link>
+        ),
       },
-    },
-    {
-      id: "items",
-      header: "Items",
-      cell: ({ row }: any) => {
-        const count = Array.isArray(row.original.items)
-          ? row.original.items.length
-          : (row.original.itemCount ?? "—");
-        return (
-          <span className="text-sm text-muted-foreground tabular-nums">
-            {count === "—" ? "—" : `${count} ${count === 1 ? "item" : "items"}`}
-          </span>
-        );
-      },
-    },
-    {
-      id: "total",
-      header: "Total",
-      cell: ({ row }: any) => {
-        const v = row.original.total;
-        const formatted = typeof v === "number" ? v.toFixed(2) : v;
-        return (
-          <span className="text-sm font-semibold text-[#17320f] tabular-nums">
-            ${formatted}
-          </span>
-        );
-      },
-    },
-    {
-      id: "status",
-      header: "Status",
-      cell: ({ row }: any) => {
-        const s: string = row.original.status ?? "Pending";
-        const cls = STATUS_STYLES[s] ?? "bg-slate-500/10 text-slate-600 border border-slate-200/80";
-        const dot = STATUS_DOTS[s] ?? "bg-slate-400";
-        return (
-          <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold ${cls}`}>
-            <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-            {s}
-          </span>
-        );
-      },
-    },
-    {
-      id: "actions",
-      header: "",
-      cell: ({ row }: any) => (
-        <Link
-          href={`/order/${row.original.id}`}
-          className="flex h-8 w-8 items-center justify-center rounded-xl border border-transparent text-muted-foreground/40 transition-all duration-150 hover:border-[#dde1bc] hover:bg-white hover:text-[#17320f] hover:shadow-sm"
-        >
-          <Eye size={14} />
-        </Link>
-      ),
-    },
-  ], []);
+    ],
+    [],
+  );
 
   const table = useReactTable({
     data: filteredOrders,
@@ -267,18 +281,41 @@ export default function OrdersPage() {
 
   return (
     <div className="space-y-6 pb-8">
+      {isError && (
+        <div className="atlas-error" role="alert">
+          <span>We couldn’t load your data. Please try again.</span>
+          <button onClick={() => void refetch()}>Retry</button>
+        </div>
+      )}
       {/* ── Page header ─────────────────────────────────── */}
       <div className="seller-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Orders</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">
+            Orders
+          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Track and manage all customer orders
           </p>
         </div>
         <Button
+          onClick={() =>
+            exportCsv("atlas-orders.csv", [
+              ["Order ID", "Customer", "Amount (USD)", "Status", "Date"],
+              ...table
+                .getRowModel()
+                .rows.map(({ original: o }: any) => [
+                  o.id,
+                  o.user?.name ?? "Guest",
+                  o.total,
+                  o.status,
+                  o.createdAt,
+                ]),
+            ])
+          }
+          disabled={isLoading || allOrders.length === 0}
           size="sm"
           variant="outline"
-          className="h-10 gap-1.5 rounded-2xl border-[#dde1bc] bg-white px-4 text-[#556244] hover:bg-[#f7f8ea] hover:text-[#17320f]"
+          className="h-10 gap-1.5 rounded-2xl border-[#e8e7ec] bg-white px-4 text-[#55515f] hover:bg-[#f6f5f8] hover:text-[#242329]"
         >
           <Download size={14} /> Export CSV
         </Button>
@@ -286,10 +323,10 @@ export default function OrdersPage() {
 
       {/* ── KPI cards ───────────────────────────────────── */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        {KPI_CARDS.map(({ label, value, badge, positive, spark }) => (
+        {KPI_CARDS.map(({ label, value, badge, positive }) => (
           <Card
             key={label}
-            className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]"
+            className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]"
           >
             {/* label */}
             <p className="text-[13px] font-medium text-[#888]">{label}</p>
@@ -297,11 +334,8 @@ export default function OrdersPage() {
             {/* metric + sparkline row */}
             <div className="mt-1.5 flex items-end justify-between gap-2">
               <p className="text-[2rem] font-bold leading-none tracking-tight text-[#111]">
-                {value}
+                {isLoading || isError ? "—" : value}
               </p>
-              <div className="shrink-0 pb-0.5">
-                <Sparkline data={spark} positive={positive} />
-              </div>
             </div>
 
             {/* trend badge */}
@@ -313,7 +347,7 @@ export default function OrdersPage() {
                     : "bg-orange-50 text-orange-600"
                 }`}
               >
-                {positive ? "↗" : "↘"} {badge}
+                {badge}
               </span>
             </div>
           </Card>
@@ -322,10 +356,8 @@ export default function OrdersPage() {
 
       {/* ── Table card ──────────────────────────────────── */}
       <Card className="seller-panel overflow-hidden rounded-[30px] border-0">
-
         {/* Toolbar */}
         <div className="seller-toolbar space-y-3 px-5 py-3.5">
-
           {/* Status filter tabs */}
           <div className="flex items-center gap-0.5 rounded-2xl border border-[#e0e4be] bg-white/70 p-1 w-fit flex-wrap">
             {STATUS_TABS.map((tab) => (
@@ -343,7 +375,7 @@ export default function OrdersPage() {
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] tabular-nums leading-none ${
                       activeTab === tab
-                        ? "bg-lime-100 text-lime-700"
+                        ? "bg-violet-100 text-violet-700"
                         : "bg-[#f0f2de] text-muted-foreground/60"
                     }`}
                   >
@@ -383,7 +415,10 @@ export default function OrdersPage() {
           <table className="seller-table w-full text-sm">
             <thead>
               {table.getHeaderGroups().map((hg) => (
-                <tr key={hg.id} className="border-b border-[#ecefd8] bg-[#faf8ec]">
+                <tr
+                  key={hg.id}
+                  className="border-b border-[#ecefd8] bg-[#faf8ec]"
+                >
                   {hg.headers.map((h) => (
                     <th
                       key={h.id}
@@ -402,7 +437,9 @@ export default function OrdersPage() {
                     <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#f5f7e8]">
                       <Package size={22} className="text-muted-foreground/30" />
                     </div>
-                    <p className="text-sm text-muted-foreground">No orders found</p>
+                    <p className="text-sm text-muted-foreground">
+                      No orders found
+                    </p>
                     <p className="mt-1 text-xs text-muted-foreground/40">
                       {activeTab !== "All"
                         ? `No ${activeTab.toLowerCase()} orders yet`
@@ -418,7 +455,10 @@ export default function OrdersPage() {
                   >
                     {row.getVisibleCells().map((cell) => (
                       <td key={cell.id} className="px-5 py-3.5">
-                        {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
                       </td>
                     ))}
                   </tr>
@@ -432,14 +472,15 @@ export default function OrdersPage() {
         {!isLoading && allOrders.length > 0 && (
           <div className="flex items-center justify-between border-t border-[#ecefd8] px-5 py-3">
             <p className="text-xs text-muted-foreground/50">
-              Showing {table.getRowModel().rows.length} of {allOrders.length} orders
+              Showing {table.getRowModel().rows.length} of {allOrders.length}{" "}
+              orders
             </p>
             <div className="flex items-center gap-4">
               {[
                 { label: "Delivered", cls: "bg-emerald-400" },
-                { label: "Pending",   cls: "bg-amber-400" },
-                { label: "Processing",cls: "bg-blue-400" },
-                { label: "Shipped",   cls: "bg-violet-400" },
+                { label: "Pending", cls: "bg-amber-400" },
+                { label: "Processing", cls: "bg-blue-400" },
+                { label: "Shipped", cls: "bg-violet-400" },
                 { label: "Cancelled", cls: "bg-red-400" },
               ].map((s) => (
                 <span

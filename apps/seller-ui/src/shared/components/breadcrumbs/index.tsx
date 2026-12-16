@@ -4,7 +4,7 @@ import React from "react";
 
 const BreadCrumbs = ({ title }: { title: string }) => {
   return (
-    <div className="w-full text-[#17320f] flex items-center">
+    <div className="w-full text-[#242329] flex items-center">
       <Link href="/dashboard" className="text-[#86b81d] hover:text-[#6a9317] cursor-pointer">
         Dashboard
       </Link>

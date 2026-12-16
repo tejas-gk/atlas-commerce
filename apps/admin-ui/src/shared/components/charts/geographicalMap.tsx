@@ -40,7 +40,7 @@ const GeographicalMap = () => {
   if (!isMounted) {
     return (
       <div className="relative w-full px-0 py-5 overflow-visible">
-        <div className="w-full h-[35vh] bg-[#f7f8ed] rounded-2xl flex items-center justify-center">
+        <div className="w-full h-[35vh] bg-[#f7f7f8] rounded-2xl flex items-center justify-center">
           <span className="text-[#8c9380]">Loading map...</span>
         </div>
       </div>
@@ -79,9 +79,9 @@ const GeographicalMap = () => {
                   onMouseEnter={(e) => {
                     if (typeof window !== 'undefined') {
                       const rect = e.currentTarget.getBoundingClientRect();
-                      setTooltipPosition({ 
-                        x: rect.left + rect.width / 2, 
-                        y: rect.top - 10 
+                      setTooltipPosition({
+                        x: rect.left + rect.width / 2,
+                        y: rect.top - 10
                       });
                     }
                     setHovered({
@@ -93,9 +93,9 @@ const GeographicalMap = () => {
                   onMouseMove={(e) => {
                     if (typeof window !== 'undefined') {
                       const rect = e.currentTarget.getBoundingClientRect();
-                      setTooltipPosition({ 
-                        x: rect.left + rect.width / 2, 
-                        y: rect.top - 10 
+                      setTooltipPosition({
+                        x: rect.left + rect.width / 2,
+                        y: rect.top - 10
                       });
                     }
                   }}

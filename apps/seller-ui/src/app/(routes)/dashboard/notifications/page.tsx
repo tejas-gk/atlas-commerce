@@ -77,7 +77,7 @@ const TYPE_META: Record<string, { Icon: any; bg: string; color: string }> = {
   stock: { Icon: AlertTriangle, bg: "bg-amber-50", color: "text-amber-500" },
   promo: { Icon: Megaphone, bg: "bg-violet-50", color: "text-violet-500" },
   payment: { Icon: DollarSign, bg: "bg-blue-50", color: "text-blue-500" },
-  system: { Icon: Bell, bg: "bg-[#f0f4d8]", color: "text-[#556244]" },
+  system: { Icon: Bell, bg: "bg-[#f0f4d8]", color: "text-[#55515f]" },
 };
 
 const FILTER_TABS = ["All", "Unread", "Orders", "System"];
@@ -132,7 +132,7 @@ const Page = () => {
       <div className="flex items-start justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Notifications</h1>
+            <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">Notifications</h1>
             {unreadCount > 0 && (
               <span className="rounded-full  px-2.5 py-0.5 text-xs font-bold text-white">
                 {unreadCount}
@@ -148,7 +148,7 @@ const Page = () => {
             size="sm"
             variant="outline"
             onClick={markAllRead}
-            className="gap-1.5 rounded-xl border-[#dde1bc] bg-white text-sm hover:bg-[#f6f8ea]"
+            className="gap-1.5 rounded-xl border-[#e8e7ec] bg-white text-sm hover:bg-[#f6f8ea]"
           >
             <CheckCheck size={13} /> Mark all read
           </Button>
@@ -187,7 +187,7 @@ const Page = () => {
           <p className="text-sm text-muted-foreground">No notifications here</p>
         </div>
       ) : (
-        <div className="max-w-2xl bg-white rounded-[16px] border border-[#e8ebd4] shadow-sm overflow-hidden">
+        <div className="max-w-2xl bg-white rounded-[16px] border border-[#e8e7ec] shadow-sm overflow-hidden">
           {filtered.map((n) => {
             const meta = (TYPE_META[n.type] || TYPE_META.system)!;
             const isUnread = n.status === "Unread";
@@ -196,7 +196,7 @@ const Page = () => {
                 key={n.id}
                 href={n.redirect_link || "#"}
                 onClick={() => isUnread && markAsRead(n.id)}
-                className={`flex items-start gap-4 px-5 py-4 border-b border-[#f0f2e0] last:border-0 transition-colors ${isUnread ? "bg-[#f8fbe8] hover:bg-[#f2f7d2]" : "hover:bg-[#fafbf3]"
+                className={`flex items-start gap-4 px-5 py-4 border-b border-[#f0f2e0] last:border-0 transition-colors ${isUnread ? "bg-[#f8fbe8] hover:bg-[#f2f7d2]" : "hover:bg-[#fafafa]"
                   }`}
               >
                 <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl mt-0.5 ${meta.bg}`}>
@@ -204,7 +204,7 @@ const Page = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-2">
-                    <p className={`text-sm ${isUnread ? "font-semibold text-[#17320f]" : "font-medium text-foreground/80"}`}>
+                    <p className={`text-sm ${isUnread ? "font-semibold text-[#242329]" : "font-medium text-foreground/80"}`}>
                       {n.title}
                     </p>
                     <span className="text-[11px] text-muted-foreground/60 shrink-0">

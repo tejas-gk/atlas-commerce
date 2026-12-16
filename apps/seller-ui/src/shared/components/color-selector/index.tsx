@@ -19,7 +19,7 @@ const ColorSelector = ({ control, errors }: any) => {
 
   return (
     <div className="mt-2">
-      <label className="block font-semibold text-[#17320f] mb-1">Colors</label>
+      <label className="block font-semibold text-[#242329] mb-1">Colors</label>
       <Controller
         name="colors"
         control={control}
@@ -41,7 +41,7 @@ const ColorSelector = ({ control, errors }: any) => {
                     )
                   }
                   className={`w-7 h-7 p-2 rounded-md my-1 flex items-center justify-center border-2 transition ${isSelected ? "scale-110 border-white" : "border-transparent"
-                    } ${isLightColor ? "border-[#dde1bc]" : ""}`}
+                    } ${isLightColor ? "border-[#e8e7ec]" : ""}`}
                   style={{ backgroundColor: color }}
                 />
               );
@@ -50,10 +50,10 @@ const ColorSelector = ({ control, errors }: any) => {
             {/* Add new color */}
             <button
               type="button"
-              className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-[#dde1bc] bg-[#f7f8ea] hover:bg-[#eef0d5] transition"
+              className="w-8 h-8 flex items-center justify-center rounded-full border-2 border-[#e8e7ec] bg-[#f6f5f8] hover:bg-[#eef0d5] transition"
               onClick={() => setShowColorPicker(!showColorPicker)}
             >
-              <Plus size={16} color="#17320f" />
+              <Plus size={16} color="#242329" />
             </button>
 
             {/* Color picker */}

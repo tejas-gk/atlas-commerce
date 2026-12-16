@@ -102,7 +102,7 @@ const SettingsPage = () => {
     <div className="space-y-6 pb-8">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Settings</h1>
+        <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">Settings</h1>
         <p className="text-sm text-muted-foreground mt-0.5">Manage your shop preferences and configurations</p>
       </div>
 
@@ -114,8 +114,8 @@ const SettingsPage = () => {
               key={key}
               onClick={() => setActive(key)}
               className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-left transition-all ${active === key
-                ? "bg-white shadow-sm text-[#17320f] border border-[#e5e9cc]"
-                : "text-muted-foreground hover:bg-white/70 hover:text-[#17320f]"
+                ? "bg-white shadow-sm text-[#242329] border border-[#e5e9cc]"
+                : "text-muted-foreground hover:bg-white/70 hover:text-[#242329]"
                 }`}
             >
               <Icon size={14} />
@@ -129,13 +129,13 @@ const SettingsPage = () => {
           {active === "general" && (
             <>
               {/* Shop Profile */}
-              <Card className="bg-white rounded-[16px] border border-[#e8ebd4] p-6 shadow-sm">
+              <Card className="bg-white rounded-[16px] border border-[#e8e7ec] p-6 shadow-sm">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f4d8] shrink-0">
-                    <Building2 size={15} className="text-[#556244]" />
+                    <Building2 size={15} className="text-[#55515f]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#17320f]">Shop Profile</h3>
+                    <h3 className="text-sm font-semibold text-[#242329]">Shop Profile</h3>
                     <p className="text-xs text-muted-foreground mt-0.5">Basic information about your store</p>
                   </div>
                 </div>
@@ -146,7 +146,7 @@ const SettingsPage = () => {
                       <Input
                         placeholder={seller?.shop?.name || "My Store"}
                         {...register("shopName")}
-                        className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                        className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                       />
                     </div>
                     <div>
@@ -155,7 +155,7 @@ const SettingsPage = () => {
                         type="email"
                         placeholder={seller?.email || "support@mystore.com"}
                         {...register("supportEmail")}
-                        className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                        className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                       />
                     </div>
                   </div>
@@ -166,14 +166,14 @@ const SettingsPage = () => {
                         type="tel"
                         placeholder="+1 (555) 000-0000"
                         {...register("phone")}
-                        className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                        className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                       />
                     </div>
                     <div>
                       <label className="text-xs text-muted-foreground mb-1.5 block">Currency</label>
                       <select
                         {...register("currency")}
-                        className="h-10 w-full rounded-xl border border-[#dde1bc] bg-[#fafbf3] px-3 text-sm text-foreground outline-none focus:border-lime-400"
+                        className="h-10 w-full rounded-xl border border-[#e8e7ec] bg-[#fafafa] px-3 text-sm text-foreground outline-none focus:border-lime-400"
                       >
                         <option value="USD" className="bg-white">USD — US Dollar</option>
                         <option value="EUR" className="bg-white">EUR — Euro</option>
@@ -190,7 +190,7 @@ const SettingsPage = () => {
                       placeholder="Tell customers what your shop is about…"
                       {...register("shopDescription")}
                       rows={3}
-                      className="w-full rounded-xl border border-[#dde1bc] bg-[#fafbf3] px-3 py-2 text-sm text-[#17320f] placeholder:text-muted-foreground outline-none resize-none focus:border-lime-400"
+                      className="w-full rounded-xl border border-[#e8e7ec] bg-[#fafafa] px-3 py-2 text-sm text-[#242329] placeholder:text-muted-foreground outline-none resize-none focus:border-lime-400"
                     />
                   </div>
                   <Button type="submit" size="sm" className="gap-2 rounded-xl border-0  ">
@@ -201,13 +201,13 @@ const SettingsPage = () => {
 
               {/* Low Stock + Notification Prefs side by side */}
               <div className="grid grid-cols-2 gap-5">
-                <Card className="bg-white rounded-[16px] border border-[#e8ebd4] p-6 shadow-sm">
+                <Card className="bg-white rounded-[16px] border border-[#e8e7ec] p-6 shadow-sm">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/10 shrink-0">
                       <Bell size={15} className="text-emerald-600" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-[#17320f]">Low Stock Alert</h3>
+                      <h3 className="text-sm font-semibold text-[#242329]">Low Stock Alert</h3>
                       <p className="text-xs text-muted-foreground mt-0.5">Get notified when stock falls below the limit</p>
                     </div>
                   </div>
@@ -218,7 +218,7 @@ const SettingsPage = () => {
                         type="number"
                         min="1"
                         {...register("lowStockThreshold", { required: "Required" })}
-                        className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                        className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                       />
                       {errors.lowStockThreshold && (
                         <p className="text-red-400 text-xs mt-1.5">{errors.lowStockThreshold.message as string}</p>
@@ -230,13 +230,13 @@ const SettingsPage = () => {
                   </form>
                 </Card>
 
-                <Card className="bg-white rounded-[16px] border border-[#e8ebd4] p-6 shadow-sm">
+                <Card className="bg-white rounded-[16px] border border-[#e8e7ec] p-6 shadow-sm">
                   <div className="flex items-center gap-3 mb-5">
                     <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-amber-500/10 shrink-0">
                       <Shield size={15} className="text-amber-600" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-semibold text-[#17320f]">Order Notifications</h3>
+                      <h3 className="text-sm font-semibold text-[#242329]">Order Notifications</h3>
                       <p className="text-xs text-muted-foreground mt-0.5">Choose how you receive order updates</p>
                     </div>
                   </div>
@@ -245,7 +245,7 @@ const SettingsPage = () => {
                       <label className="text-xs text-muted-foreground mb-1.5 block">Notification Method</label>
                       <select
                         {...register("notificationPreference")}
-                        className="h-10 w-full rounded-xl border border-[#dde1bc] bg-[#fafbf3] px-3 text-sm text-foreground outline-none focus:border-lime-400"
+                        className="h-10 w-full rounded-xl border border-[#e8e7ec] bg-[#fafafa] px-3 text-sm text-foreground outline-none focus:border-lime-400"
                       >
                         <option value="email" className="bg-white">Email</option>
                         <option value="web" className="bg-white">Web Push</option>
@@ -267,7 +267,7 @@ const SettingsPage = () => {
                     <Trash2 size={15} className="text-red-500" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-semibold text-[#17320f]">Danger Zone</h3>
+                    <h3 className="text-sm font-semibold text-[#242329]">Danger Zone</h3>
                     <p className="text-xs text-muted-foreground mt-0.5">Irreversible actions — proceed with caution</p>
                   </div>
                 </div>
@@ -283,13 +283,13 @@ const SettingsPage = () => {
           )}
 
           {active === "policies" && (
-            <Card className="bg-white rounded-[16px] border border-[#e8ebd4] p-6 shadow-sm">
+            <Card className="bg-white rounded-[16px] border border-[#e8e7ec] p-6 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-500/10 shrink-0">
                   <FileText size={15} className="text-violet-600" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-[#17320f]">Policy Links</h3>
+                  <h3 className="text-sm font-semibold text-[#242329]">Policy Links</h3>
                   <p className="text-xs text-muted-foreground mt-0.5">Add URLs for your shop's legal and policy pages</p>
                 </div>
               </div>
@@ -301,7 +301,7 @@ const SettingsPage = () => {
                       type="url"
                       placeholder="https://yourshop.com/terms"
                       {...register("termsURL")}
-                      className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                      className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                     />
                   </div>
                   <div>
@@ -310,7 +310,7 @@ const SettingsPage = () => {
                       type="url"
                       placeholder="https://yourshop.com/privacy"
                       {...register("privacyURL")}
-                      className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                      className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                     />
                   </div>
                   <div>
@@ -319,7 +319,7 @@ const SettingsPage = () => {
                       type="url"
                       placeholder="https://yourshop.com/refund"
                       {...register("refundURL")}
-                      className="rounded-xl border-[#dde1bc] bg-[#fafbf3]"
+                      className="rounded-xl border-[#e8e7ec] bg-[#fafafa]"
                     />
                   </div>
                 </div>
@@ -342,7 +342,7 @@ const SettingsPage = () => {
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center">
           <div className="absolute inset-0 bg-black/50 backdrop-blur-sm" onClick={() => setShowDeleteModal(false)} />
-          <Card className="relative w-full max-w-md rounded-[20px] border border-[#dde1bc] bg-[#fffdf4] p-6 shadow-2xl">
+          <Card className="relative w-full max-w-md rounded-[20px] border border-[#e8e7ec] bg-[#ffffff] p-6 shadow-2xl">
             <div className="flex items-center gap-3 mb-4">
               <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-500/15 shrink-0">
                 <AlertTriangle size={20} className="text-red-400" />
@@ -362,7 +362,7 @@ const SettingsPage = () => {
                 : <>Deleting your shop is a <span className="font-medium text-foreground">permanent action</span>. You have <span className="font-medium text-amber-500">28 days</span> to restore it before all data is erased.</>}
             </p>
             <div className="flex justify-end gap-2">
-              <Button variant="outline" size="sm" onClick={() => setShowDeleteModal(false)} className="rounded-xl border-[#dde1bc] bg-white hover:bg-[#f6f8ea]">
+              <Button variant="outline" size="sm" onClick={() => setShowDeleteModal(false)} className="rounded-xl border-[#e8e7ec] bg-white hover:bg-[#f6f8ea]">
                 Cancel
               </Button>
               <Button

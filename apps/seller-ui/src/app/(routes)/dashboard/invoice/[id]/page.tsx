@@ -21,32 +21,32 @@ export default function InvoiceDetailPage({ params }: InvoiceDetailPageProps) {
 
     return (
         <div className="space-y-6">
-            <div className="rounded-[28px] border border-[#e8ebd4] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+            <div className="rounded-[28px] border border-[#e8e7ec] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div>
                         <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#7c845b]">Invoice</p>
-                        <h1 className="mt-3 text-3xl font-extrabold text-[#17320f]">Edit invoice {params.id}</h1>
+                        <h1 className="mt-3 text-3xl font-extrabold text-[#242329]">Edit invoice {params.id}</h1>
                         <p className="mt-2 max-w-2xl text-sm leading-6 text-[#5c6445]">Review invoice details, shipping, and totals before saving or sending to your customer.</p>
                     </div>
                     <div className="flex gap-3">
-                        <Button className="rounded-full bg-[#1f3b16] px-4 py-2 text-white hover:bg-[#17320f]">Save as draft</Button>
-                        <Button className="rounded-full bg-[#17320f] px-4 py-2 text-white hover:bg-[#112a0f]">Update & send</Button>
+                        <Button className="rounded-full bg-[#7550de] px-4 py-2 text-white hover:bg-[#242329]">Save as draft</Button>
+                        <Button className="rounded-full bg-[#242329] px-4 py-2 text-white hover:bg-[#112a0f]">Update & send</Button>
                     </div>
                 </div>
             </div>
 
             <div className="grid gap-4 xl:grid-cols-[1fr_420px]">
-                <section className="rounded-[28px] border border-[#e8ebd4] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+                <section className="rounded-[28px] border border-[#e8e7ec] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                     <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-3xl border border-[#dde1bc] bg-[#fbfbf5] p-5">
-                            <h2 className="text-sm font-semibold text-[#17320f]">From</h2>
+                        <div className="rounded-3xl border border-[#e8e7ec] bg-[#fbfbf5] p-5">
+                            <h2 className="text-sm font-semibold text-[#242329]">From</h2>
                             <p className="mt-3 text-sm text-[#5c6445]">Lucian Obrien</p>
                             <p className="text-sm text-[#5c6445]">1147 Rohan Drive Suite 819</p>
                             <p className="text-sm text-[#5c6445]">Burlington, VT / 82021</p>
                             <p className="mt-2 text-sm text-[#5c6445]">+1 416-555-0198</p>
                         </div>
-                        <div className="rounded-3xl border border-[#dde1bc] bg-[#fbfbf5] p-5">
-                            <h2 className="text-sm font-semibold text-[#17320f]">To</h2>
+                        <div className="rounded-3xl border border-[#e8e7ec] bg-[#fbfbf5] p-5">
+                            <h2 className="text-sm font-semibold text-[#242329]">To</h2>
                             <p className="mt-3 text-sm text-[#5c6445]">Deja Brady</p>
                             <p className="text-sm text-[#5c6445]">18865 Thompson Circle Apt. 086</p>
                             <p className="text-sm text-[#5c6445]">Idaho Falls, WV / 50357</p>
@@ -55,17 +55,17 @@ export default function InvoiceDetailPage({ params }: InvoiceDetailPageProps) {
                     </div>
 
                     <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                        <div className="rounded-3xl border border-[#dde1bc] bg-[#fffdfa] p-5">
+                        <div className="rounded-3xl border border-[#e8e7ec] bg-[#fffdfa] p-5">
                             <p className="text-[11px] uppercase tracking-[0.18em] text-[#7c845b]">Invoice number</p>
-                            <p className="mt-2 text-lg font-semibold text-[#17320f]">{params.id}</p>
+                            <p className="mt-2 text-lg font-semibold text-[#242329]">{params.id}</p>
                         </div>
-                        <div className="rounded-3xl border border-[#dde1bc] bg-[#fffdfa] p-5">
+                        <div className="rounded-3xl border border-[#e8e7ec] bg-[#fffdfa] p-5">
                             <p className="text-[11px] uppercase tracking-[0.18em] text-[#7c845b]">Status</p>
                             <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-sm font-semibold text-emerald-700">Paid</p>
                         </div>
-                        <div className="rounded-3xl border border-[#dde1bc] bg-[#fffdfa] p-5">
+                        <div className="rounded-3xl border border-[#e8e7ec] bg-[#fffdfa] p-5">
                             <p className="text-[11px] uppercase tracking-[0.18em] text-[#7c845b]">Due date</p>
-                            <p className="mt-2 text-lg font-semibold text-[#17320f]">06/22/2026</p>
+                            <p className="mt-2 text-lg font-semibold text-[#242329]">06/22/2026</p>
                         </div>
                     </div>
 
@@ -80,24 +80,24 @@ export default function InvoiceDetailPage({ params }: InvoiceDetailPageProps) {
                             {lineItems.map((item) => (
                                 <div key={item.title} className="grid gap-4 text-sm sm:grid-cols-[1.3fr_0.9fr_0.9fr_0.9fr]">
                                     <div>
-                                        <p className="font-semibold text-[#17320f]">{item.title}</p>
+                                        <p className="font-semibold text-[#242329]">{item.title}</p>
                                         <p className="mt-1 text-sm text-[#5a6344]">{item.description}</p>
                                     </div>
                                     <p className="text-sm text-[#5a6344]">Design</p>
                                     <p className="text-sm text-[#5a6344]">{item.quantity}</p>
-                                    <p className="text-right text-sm text-[#17320f]">{formatCurrency(item.total)}</p>
+                                    <p className="text-right text-sm text-[#242329]">{formatCurrency(item.total)}</p>
                                 </div>
                             ))}
                         </div>
                     </div>
                 </section>
 
-                <aside className="rounded-[28px] border border-[#e8ebd4] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+                <aside className="rounded-[28px] border border-[#e8e7ec] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                     <div className="space-y-4">
                         <div className="rounded-[24px] border border-[#f1f2dc] bg-[#fbfbf5] p-5">
                             <div className="flex items-center justify-between gap-4">
                                 <div>
-                                    <p className="text-sm font-semibold text-[#17320f]">Subtotal</p>
+                                    <p className="text-sm font-semibold text-[#242329]">Subtotal</p>
                                     <p className="mt-2 text-lg font-semibold text-[#111]">{formatCurrency(subtotal)}</p>
                                 </div>
                             </div>
@@ -118,13 +118,13 @@ export default function InvoiceDetailPage({ params }: InvoiceDetailPageProps) {
                                 </div>
                             </div>
                         </div>
-                        <div className="rounded-[24px] border border-[#dde1bc] bg-[#ffffff] p-5">
+                        <div className="rounded-[24px] border border-[#e8e7ec] bg-[#ffffff] p-5">
                             <div className="flex items-center justify-between text-sm text-[#5a6344]">
-                                <span className="font-semibold text-[#17320f]">Total</span>
-                                <span className="text-lg font-semibold text-[#17320f]">{formatCurrency(total)}</span>
+                                <span className="font-semibold text-[#242329]">Total</span>
+                                <span className="text-lg font-semibold text-[#242329]">{formatCurrency(total)}</span>
                             </div>
                         </div>
-                        <Link href="/dashboard/invoice" className="inline-flex w-full items-center justify-center rounded-full border border-[#dde1bc] bg-[#fffdfa] px-4 py-2 text-sm font-semibold text-[#17320f] transition-colors hover:bg-[#f7f8ef]">
+                        <Link href="/dashboard/invoice" className="inline-flex w-full items-center justify-center rounded-full border border-[#e8e7ec] bg-[#fffdfa] px-4 py-2 text-sm font-semibold text-[#242329] transition-colors hover:bg-[#f7f8ef]">
                             Back to invoices
                         </Link>
                     </div>

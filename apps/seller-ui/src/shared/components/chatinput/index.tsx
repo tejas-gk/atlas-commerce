@@ -39,11 +39,11 @@ const ChatInput = ({
   return (
     <form
       onSubmit={onSendMessage}
-      className="border-t border-t-[#dde1bc] bg-[#fffdf4] px-4 py-3 flex items-center gap-2 relative"
+      className="border-t border-t-[#e8e7ec] bg-[#ffffff] px-4 py-3 flex items-center gap-2 relative"
     >
       {/* Upload Icon */}
-      <label className="cursor-pointer p-2 hover:bg-[#f7f8ea] rounded-md">
-        <ImageIcon className="w-5 h-5 text-[#556244]" />
+      <label className="cursor-pointer p-2 hover:bg-[#f6f5f8] rounded-md">
+        <ImageIcon className="w-5 h-5 text-[#55515f]" />
         <input
           type="file"
           accept="image/*"
@@ -57,9 +57,9 @@ const ChatInput = ({
         <button
           type="button"
           onClick={() => setShowEmoji((prev) => !prev)}
-          className="p-2 hover:bg-[#f7f8ea] rounded-md"
+          className="p-2 hover:bg-[#f6f5f8] rounded-md"
         >
-          <Smile className="w-5 h-5 text-[#556244]" />
+          <Smile className="w-5 h-5 text-[#55515f]" />
         </button>
         {showEmoji && (
           <div className="absolute bottom-12 left-0 z-50">
@@ -74,7 +74,7 @@ const ChatInput = ({
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         placeholder="Type your message..."
-        className="flex-1 px-4 py-2 bg-white text-sm border outline-none border-[#dde1bc] rounded-md text-[#17320f]"
+        className="flex-1 px-4 py-2 bg-white text-sm border outline-none border-[#e8e7ec] rounded-md text-[#242329]"
       />
 
       {/* Send Button */}

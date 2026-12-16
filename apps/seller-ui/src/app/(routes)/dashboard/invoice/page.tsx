@@ -66,7 +66,7 @@ const columns: ColumnDef<typeof INVOICES[0]>[] = [
         id: "actions",
         header: "",
         cell: ({ row }) => (
-            <Link href={`/dashboard/invoice/${row.original.id}`} className="rounded-full px-3 py-1.5 text-sm font-semibold text-[#1f3b16] hover:bg-[#f7f9ef] transition-colors">
+            <Link href={`/dashboard/invoice/${row.original.id}`} className="rounded-full px-3 py-1.5 text-sm font-semibold text-[#7550de] hover:bg-[#f7f9ef] transition-colors">
                 View
             </Link>
         ),
@@ -97,19 +97,19 @@ export default function InvoicePage() {
 
     return (
         <div className="space-y-6">
-            <section className="rounded-[28px] border border-[#e8ebd4] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+            <section className="rounded-[28px] border border-[#e8e7ec] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="max-w-2xl">
-                        <span className="inline-flex rounded-full border border-[#dde1bc] bg-[#f6f7e8] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b734d]">
+                        <span className="inline-flex rounded-full border border-[#e8e7ec] bg-[#f6f7e8] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#6b734d]">
                             Invoice summary
                         </span>
-                        <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-[#17320f]">Invoice management</h1>
+                        <h1 className="mt-4 text-3xl font-extrabold tracking-[-0.04em] text-[#242329]">Invoice management</h1>
                         <p className="mt-2 max-w-xl text-sm leading-6 text-[#5c6445]">
                             Manage every invoice from your seller dashboard with filters, summaries, and quick access to invoice drafts.
                         </p>
                     </div>
                     <div className="flex flex-wrap gap-3">
-                        <Button className="rounded-full bg-[#1f3b16] px-4 py-2 text-white hover:bg-[#17320f]">New invoice</Button>
+                        <Button className="rounded-full bg-[#7550de] px-4 py-2 text-white hover:bg-[#242329]">New invoice</Button>
                         <Button variant="outline" className="rounded-full px-4 py-2">Export</Button>
                     </div>
                 </div>
@@ -123,43 +123,43 @@ export default function InvoicePage() {
                     { label: "Overdue", value: "2 invoices", description: "$4,655.63" },
                     { label: "Draft", value: "2 invoices", description: "$4,627.13" },
                 ].map((card) => (
-                    <div key={card.label} className="rounded-[24px] border border-[#e8ebd4] bg-white p-5 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
+                    <div key={card.label} className="rounded-[24px] border border-[#e8e7ec] bg-white p-5 shadow-[0_10px_28px_rgba(0,0,0,0.05)]">
                         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7c845b]">{card.label}</p>
-                        <p className="mt-3 text-lg font-semibold text-[#17320f]">{card.value}</p>
+                        <p className="mt-3 text-lg font-semibold text-[#242329]">{card.value}</p>
                         <p className="mt-1 text-sm text-[#5e664a]">{card.description}</p>
                     </div>
                 ))}
             </div>
 
-            <section className="rounded-[28px] border border-[#e8ebd4] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+            <section className="rounded-[28px] border border-[#e8e7ec] bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                     <div className="flex flex-wrap gap-3">
-                        <div className="flex items-center gap-2 rounded-2xl border border-[#dde1bc] bg-[#fbfbf5] px-3 py-2">
-                            <span className="text-sm font-semibold text-[#17320f]">Service</span>
-                            <select value={service} onChange={(event) => setService(event.target.value)} className="rounded-full border-none bg-transparent px-2 text-sm text-[#17320f] outline-none">
+                        <div className="flex items-center gap-2 rounded-2xl border border-[#e8e7ec] bg-[#fbfbf5] px-3 py-2">
+                            <span className="text-sm font-semibold text-[#242329]">Service</span>
+                            <select value={service} onChange={(event) => setService(event.target.value)} className="rounded-full border-none bg-transparent px-2 text-sm text-[#242329] outline-none">
                                 <option>All services</option>
                                 <option>Service</option>
                                 <option>Design</option>
                                 <option>Marketing</option>
                             </select>
                         </div>
-                        <div className="flex items-center gap-2 rounded-2xl border border-[#dde1bc] bg-[#fbfbf5] px-3 py-2">
+                        <div className="flex items-center gap-2 rounded-2xl border border-[#e8e7ec] bg-[#fbfbf5] px-3 py-2">
                             <span className="text-sm text-[#5b623e]">Start</span>
-                            <input type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} className="rounded-full border-none bg-transparent text-sm text-[#17320f] outline-none" />
+                            <input type="date" value={startDate} onChange={(event) => setStartDate(event.target.value)} className="rounded-full border-none bg-transparent text-sm text-[#242329] outline-none" />
                         </div>
-                        <div className="flex items-center gap-2 rounded-2xl border border-[#dde1bc] bg-[#fbfbf5] px-3 py-2">
+                        <div className="flex items-center gap-2 rounded-2xl border border-[#e8e7ec] bg-[#fbfbf5] px-3 py-2">
                             <span className="text-sm text-[#5b623e]">End</span>
-                            <input type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} className="rounded-full border-none bg-transparent text-sm text-[#17320f] outline-none" />
+                            <input type="date" value={endDate} onChange={(event) => setEndDate(event.target.value)} className="rounded-full border-none bg-transparent text-sm text-[#242329] outline-none" />
                         </div>
                     </div>
-                    <div className="flex flex-1 min-w-0 items-center gap-3 rounded-full border border-[#dde1bc] bg-[#f8f9ee] px-3 py-2 shadow-sm">
+                    <div className="flex flex-1 min-w-0 items-center gap-3 rounded-full border border-[#e8e7ec] bg-[#f8f9ee] px-3 py-2 shadow-sm">
                         <Search size={16} className="text-[#7c8966]" />
                         <input
                             type="search"
                             value={search}
                             onChange={(event) => setSearch(event.target.value)}
                             placeholder="Search customer or invoice number..."
-                            className="min-w-0 flex-1 bg-transparent text-sm text-[#17320f] outline-none"
+                            className="min-w-0 flex-1 bg-transparent text-sm text-[#242329] outline-none"
                         />
                     </div>
                 </div>
@@ -172,7 +172,7 @@ export default function InvoicePage() {
                         <span className="rounded-full bg-[#f5f6e8] px-3 py-1">Overdue</span>
                         <span className="rounded-full bg-[#f5f6e8] px-3 py-1">Draft</span>
                     </div>
-                    <div className="rounded-2xl border border-[#dde1bc] bg-[#f8f9ee] px-4 py-2 text-sm text-[#5a6344]">Rows per page: 5</div>
+                    <div className="rounded-2xl border border-[#e8e7ec] bg-[#f8f9ee] px-4 py-2 text-sm text-[#5a6344]">Rows per page: 5</div>
                 </div>
 
                 <div className="mt-6 overflow-hidden rounded-[24px] border border-[#f1f2dc]">

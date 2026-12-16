@@ -81,7 +81,7 @@ export default function DiscountCodesPage() {
       {/* Header */}
       <div className="flex items-start justify-between">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Discount Codes</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">Discount Codes</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Create and manage promotional codes</p>
         </div>
         <Button
@@ -108,22 +108,22 @@ export default function DiscountCodesPage() {
         return (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {/* Total Codes */}
-            <Card className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
+            <Card className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
               <div className="flex items-start justify-between">
                 <p className="text-[13px] font-medium text-[#888]">Total Codes</p>
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#f0f4d8]">
-                  <Tag size={15} className="text-[#556244]" />
+                  <Tag size={15} className="text-[#55515f]" />
                 </div>
               </div>
               <p className="mt-3 text-[2rem] font-bold leading-none tracking-tight text-[#111]">{discountCodes.length}</p>
               <div className="mt-2.5 flex items-center gap-4 border-t border-[#f4f5ec] pt-2.5">
-                <div><p className="text-[10px] text-muted-foreground leading-none">Percentage</p><p className="text-[12px] font-semibold text-[#17320f] mt-0.5 leading-none">{percentCount}</p></div>
-                <div><p className="text-[10px] text-muted-foreground leading-none">Flat</p><p className="text-[12px] font-semibold text-[#17320f] mt-0.5 leading-none">{flatCount}</p></div>
+                <div><p className="text-[10px] text-muted-foreground leading-none">Percentage</p><p className="text-[12px] font-semibold text-[#242329] mt-0.5 leading-none">{percentCount}</p></div>
+                <div><p className="text-[10px] text-muted-foreground leading-none">Flat</p><p className="text-[12px] font-semibold text-[#242329] mt-0.5 leading-none">{flatCount}</p></div>
               </div>
             </Card>
 
             {/* Avg Discount */}
-            <Card className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
+            <Card className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
               <div className="flex items-start justify-between">
                 <p className="text-[13px] font-medium text-[#888]">Avg Discount</p>
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50">
@@ -132,13 +132,13 @@ export default function DiscountCodesPage() {
               </div>
               <p className="mt-3 text-[2rem] font-bold leading-none tracking-tight text-[#111]">{avgValue}{suffix}</p>
               <div className="mt-2.5 flex items-center gap-4 border-t border-[#f4f5ec] pt-2.5">
-                <div><p className="text-[10px] text-muted-foreground leading-none">Highest</p><p className="text-[12px] font-semibold text-[#17320f] mt-0.5 leading-none">{highest}{suffix}</p></div>
-                <div><p className="text-[10px] text-muted-foreground leading-none">Lowest</p><p className="text-[12px] font-semibold text-[#17320f] mt-0.5 leading-none">{lowest}{suffix}</p></div>
+                <div><p className="text-[10px] text-muted-foreground leading-none">Highest</p><p className="text-[12px] font-semibold text-[#242329] mt-0.5 leading-none">{highest}{suffix}</p></div>
+                <div><p className="text-[10px] text-muted-foreground leading-none">Lowest</p><p className="text-[12px] font-semibold text-[#242329] mt-0.5 leading-none">{lowest}{suffix}</p></div>
               </div>
             </Card>
 
             {/* Type Split */}
-            <Card className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
+            <Card className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
               <div className="flex items-start justify-between">
                 <p className="text-[13px] font-medium text-[#888]">Type Split</p>
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50">
@@ -158,7 +158,7 @@ export default function DiscountCodesPage() {
             </Card>
 
             {/* Remaining Slots */}
-            <Card className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
+            <Card className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]">
               <div className="flex items-start justify-between">
                 <p className="text-[13px] font-medium text-[#888]">Remaining Slots</p>
                 <svg width="40" height="40" viewBox="0 0 40 40">
@@ -168,13 +168,13 @@ export default function DiscountCodesPage() {
                     strokeDashoffset={CIRC / 4}
                     strokeLinecap="round"
                   />
-                  <text x="20" y="24" textAnchor="middle" fontSize="9" fontWeight="700" fill="#17320f">{usedPct}%</text>
+                  <text x="20" y="24" textAnchor="middle" fontSize="9" fontWeight="700" fill="#242329">{usedPct}%</text>
                 </svg>
               </div>
               <p className="mt-1 text-[2rem] font-bold leading-none tracking-tight text-[#111]">{remaining}</p>
               <div className="mt-2.5 flex items-center gap-4 border-t border-[#f4f5ec] pt-2.5">
-                <div><p className="text-[10px] text-muted-foreground leading-none">Used</p><p className="text-[12px] font-semibold text-[#17320f] mt-0.5 leading-none">{discountCodes.length}</p></div>
-                <div><p className="text-[10px] text-muted-foreground leading-none">Max</p><p className="text-[12px] font-semibold text-[#17320f] mt-0.5 leading-none">8</p></div>
+                <div><p className="text-[10px] text-muted-foreground leading-none">Used</p><p className="text-[12px] font-semibold text-[#242329] mt-0.5 leading-none">{discountCodes.length}</p></div>
+                <div><p className="text-[10px] text-muted-foreground leading-none">Max</p><p className="text-[12px] font-semibold text-[#242329] mt-0.5 leading-none">8</p></div>
               </div>
             </Card>
           </div>
@@ -187,7 +187,7 @@ export default function DiscountCodesPage() {
           <div className="w-8 h-8 rounded-full border-2 border-[#86b81d]/30 border-t-[#86b81d] animate-spin" />
         </div>
       ) : discountCodes.length === 0 ? (
-        <Card className="flex flex-col items-center justify-center py-20 bg-white rounded-[16px] border border-[#e8ebd4] shadow-sm">
+        <Card className="flex flex-col items-center justify-center py-20 bg-white rounded-[16px] border border-[#e8e7ec] shadow-sm">
           <div className="flex h-14 w-14 items-center justify-center rounded-full bg-[#f0f4d8] mb-4">
             <Tag size={22} className="text-muted-foreground/40" />
           </div>
@@ -198,7 +198,7 @@ export default function DiscountCodesPage() {
           </Button>
         </Card>
       ) : (
-        <Card className="bg-white rounded-[16px] border border-[#e8ebd4] shadow-sm overflow-hidden">
+        <Card className="bg-white rounded-[16px] border border-[#e8e7ec] shadow-sm overflow-hidden">
           {/* Table head */}
           <div className="grid grid-cols-[2fr_1.5fr_80px_80px_40px] items-center px-5 py-2.5 border-b border-[#f0f2e0] bg-[#fafbf5]">
             <span className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">Name / Code</span>
@@ -213,14 +213,14 @@ export default function DiscountCodesPage() {
               className="grid grid-cols-[2fr_1.5fr_80px_80px_40px] items-center px-5 py-3.5 border-b border-[#f5f6ee] last:border-0 hover:bg-[#fafbf5] transition-colors"
             >
               <div>
-                <p className="text-sm font-semibold text-[#17320f]">{code.public_name}</p>
+                <p className="text-sm font-semibold text-[#242329]">{code.public_name}</p>
                 <span className="inline-flex items-center gap-1.5 mt-0.5">
                   <span className="font-mono text-[11px] text-muted-foreground bg-[#f0f2e0] rounded px-1.5 py-0.5">
                     {code.discountCode}
                   </span>
                   <button
                     onClick={() => { navigator.clipboard.writeText(code.discountCode); toast.success("Copied!"); }}
-                    className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground/40 hover:text-[#17320f] transition-colors"
+                    className="flex h-5 w-5 items-center justify-center rounded text-muted-foreground/40 hover:text-[#242329] transition-colors"
                   >
                     <Copy size={11} />
                   </button>
@@ -252,26 +252,26 @@ export default function DiscountCodesPage() {
 
       {/* Create dialog */}
       <Dialog open={showModal} onOpenChange={setShowModal}>
-        <DialogContent className="rounded-[20px] border border-[#dde1bc] bg-[#fffdf4]">
+        <DialogContent className="rounded-[20px] border border-[#e8e7ec] bg-[#ffffff]">
           <DialogHeader>
             <DialogTitle className="font-bold">Create Discount Code</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
             <div className="space-y-1.5">
               <Label className="text-muted-foreground text-sm font-medium">Public Name</Label>
-              <Input placeholder="Summer Sale" className="rounded-xl border-[#dde1bc] bg-white focus:border-lime-400"
+              <Input placeholder="Summer Sale" className="rounded-xl border-[#e8e7ec] bg-white focus:border-lime-400"
                 {...register("public_name", { required: true })} />
             </div>
             <div className="space-y-1.5">
               <Label className="text-muted-foreground text-sm font-medium">Discount Code</Label>
-              <Input placeholder="SAVE20" className="rounded-xl border-[#dde1bc] bg-white font-mono uppercase focus:border-lime-400"
+              <Input placeholder="SAVE20" className="rounded-xl border-[#e8e7ec] bg-white font-mono uppercase focus:border-lime-400"
                 {...register("discountCode", { required: true })} />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label className="text-muted-foreground text-sm font-medium">Type</Label>
                 <Controller name="discountType" control={control} render={({ field }) => (
-                  <select {...field} className="h-10 w-full rounded-xl border border-[#dde1bc] bg-white px-3 text-sm text-foreground outline-none focus:border-lime-400">
+                  <select {...field} className="h-10 w-full rounded-xl border border-[#e8e7ec] bg-white px-3 text-sm text-foreground outline-none focus:border-lime-400">
                     <option value="percentage" className="bg-white">Percentage</option>
                     <option value="flat" className="bg-white">Flat Amount</option>
                   </select>
@@ -279,13 +279,13 @@ export default function DiscountCodesPage() {
               </div>
               <div className="space-y-1.5">
                 <Label className="text-muted-foreground text-sm font-medium">Value</Label>
-                <Input type="number" placeholder="20" className="rounded-xl border-[#dde1bc] bg-white focus:border-lime-400"
+                <Input type="number" placeholder="20" className="rounded-xl border-[#e8e7ec] bg-white focus:border-lime-400"
                   {...register("discountValue", { required: true })} />
               </div>
             </div>
             <div className="flex gap-3 pt-1">
               <Button type="button" variant="outline" onClick={() => setShowModal(false)}
-                className="flex-1 rounded-xl border-[#dde1bc] bg-white hover:bg-[#f6f8ea]">Cancel</Button>
+                className="flex-1 rounded-xl border-[#e8e7ec] bg-white hover:bg-[#f6f8ea]">Cancel</Button>
               <Button type="submit"
                 className="flex-1 rounded-xl border-0  text-white font-semibold ">Create</Button>
             </div>

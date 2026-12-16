@@ -21,7 +21,7 @@ export default function AppPlatformPage() {
                         <span className="seller-pill inline-flex rounded-full px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em]">
                             Separate app service
                         </span>
-                        <h1 className="text-4xl font-extrabold tracking-[-0.06em] text-[#17320f]">
+                        <h1 className="text-4xl font-extrabold tracking-[-0.06em] text-[#242329]">
                             Shopify-style app platform for seller surfaces
                         </h1>
                         <p className="max-w-2xl text-sm leading-6 text-[#586445]">
@@ -30,7 +30,7 @@ export default function AppPlatformPage() {
                     </div>
                     <div className="seller-soft-panel rounded-[24px] px-4 py-4">
                         <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#7b7f59]">Service endpoint</p>
-                        <p className="mt-2 text-sm font-semibold text-[#17320f]">{SHOPIFY_APP_SERVICE_URL}</p>
+                        <p className="mt-2 text-sm font-semibold text-[#242329]">{SHOPIFY_APP_SERVICE_URL}</p>
                         <p className="mt-1 text-sm text-[#606c49]">Use this from seller flows, custom login experiences, or website-builder bridges.</p>
                     </div>
                 </div>
@@ -44,10 +44,10 @@ export default function AppPlatformPage() {
                     { title: "Composable flows", description: "Launch from seller pages or website-builder without moving backend logic.", icon: Workflow },
                 ].map(({ title, description, icon: Icon }) => (
                     <article key={title} className="seller-kpi-card rounded-[28px] p-5">
-                        <div className="mb-4 inline-flex rounded-[18px] bg-[#1f3b16] p-3 text-white">
+                        <div className="mb-4 inline-flex rounded-[18px] bg-[#7550de] p-3 text-white">
                             <Icon className="h-4 w-4" />
                         </div>
-                        <p className="text-base font-bold text-[#17320f]">{title}</p>
+                        <p className="text-base font-bold text-[#242329]">{title}</p>
                         <p className="mt-2 text-sm text-[#687257]">{description}</p>
                     </article>
                 ))}
@@ -65,9 +65,9 @@ export default function AppPlatformPage() {
                         <input
                             value={shop}
                             onChange={(event) => setShop(event.target.value)}
-                            className="rounded-2xl border border-[#d8dbbb] bg-white px-4 py-3 text-sm outline-none"
+                            className="rounded-2xl border border-[#e8e7ec] bg-white px-4 py-3 text-sm outline-none"
                         />
-                        <Link href={serviceUrl} target="_blank" className="rounded-2xl bg-[#1f3b16] px-4 py-3 text-sm font-semibold text-white">
+                        <Link href={serviceUrl} target="_blank" className="rounded-2xl bg-[#7550de] px-4 py-3 text-sm font-semibold text-white">
                             <span className="inline-flex items-center gap-2">
                                 <ExternalLink className="h-4 w-4" />
                                 Open Service
@@ -76,7 +76,7 @@ export default function AppPlatformPage() {
                     </div>
                 </div>
 
-                <div className="overflow-hidden rounded-[28px] border border-[#d8dbbb] bg-white shadow-[0_18px_34px_rgba(31,59,22,0.08)]">
+                <div className="overflow-hidden rounded-[28px] border border-[#e8e7ec] bg-white shadow-[0_18px_34px_rgba(31,59,22,0.08)]">
                     <iframe
                         title="Atlas Shopify App Service"
                         src={serviceUrl}

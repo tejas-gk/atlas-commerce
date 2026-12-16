@@ -174,12 +174,12 @@ const ChatPage = () => {
     <div className="space-y-6 pb-8">
       {/* Page header */}
       <div>
-        <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Inbox</h1>
+        <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">Inbox</h1>
         <p className="text-sm text-muted-foreground mt-0.5">Chat with your customers in real-time</p>
       </div>
 
       {/* Chat container */}
-      <div className="flex h-[calc(100vh-210px)] overflow-hidden rounded-[16px] border border-[#e8ebd4] bg-white shadow-sm">
+      <div className="flex h-[calc(100vh-210px)] overflow-hidden rounded-[16px] border border-[#e8e7ec] bg-white shadow-sm">
 
         {/* Sidebar ── conversation list */}
         <div className="w-[270px] shrink-0 border-r border-[#f0f2e0] flex flex-col">
@@ -191,7 +191,7 @@ const ChatPage = () => {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search conversations…"
-                className="w-full h-9 pl-8 pr-3 rounded-xl border border-[#e8ebd4] bg-[#fafbf5] text-sm outline-none focus:border-lime-400 placeholder:text-muted-foreground/40"
+                className="w-full h-9 pl-8 pr-3 rounded-xl border border-[#e8e7ec] bg-[#fafbf5] text-sm outline-none focus:border-lime-400 placeholder:text-muted-foreground/40"
               />
             </div>
           </div>
@@ -222,7 +222,7 @@ const ChatPage = () => {
                         <img
                           src={chat.user?.avatar || "https://ik.imagekit.io/shahriarpenderghast/avatar/6_t8b5y8t3U.png"}
                           alt={chat.user?.name}
-                          className="rounded-full w-9 h-9 object-cover border border-[#e8ebd4]"
+                          className="rounded-full w-9 h-9 object-cover border border-[#e8e7ec]"
                         />
                         {chat.user?.isOnline && (
                           <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white" />
@@ -230,7 +230,7 @@ const ChatPage = () => {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center justify-between">
-                          <span className="text-sm font-semibold text-[#17320f] truncate">{chat.user?.name}</span>
+                          <span className="text-sm font-semibold text-[#242329] truncate">{chat.user?.name}</span>
                           {chat?.unreadCount > 0 && (
                             <span className="ml-1 shrink-0 text-[10px]  text-white rounded-full px-1.5 py-0.5">
                               {chat.unreadCount}
@@ -259,14 +259,14 @@ const ChatPage = () => {
                   <img
                     src={selectedChat.user?.avatar || "https://ik.imagekit.io/shahriarpenderghast/avatar/6_t8b5y8t3U.png"}
                     alt={selectedChat.user.name}
-                    className="rounded-full w-9 h-9 object-cover border border-[#e8ebd4]"
+                    className="rounded-full w-9 h-9 object-cover border border-[#e8e7ec]"
                   />
                   {selectedChat.user?.isOnline && (
                     <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-white" />
                   )}
                 </div>
                 <div>
-                  <h2 className="text-sm font-semibold text-[#17320f]">{selectedChat.user?.name}</h2>
+                  <h2 className="text-sm font-semibold text-[#242329]">{selectedChat.user?.name}</h2>
                   <p className="text-[11px] text-muted-foreground">
                     {selectedChat.user?.isOnline ? "Online" : "Offline"}
                   </p>
@@ -286,7 +286,7 @@ const ChatPage = () => {
                     <div
                       className={`max-w-[72%] px-4 py-2 rounded-2xl text-sm shadow-sm ${msg.senderType === "seller"
                         ? " text-white rounded-br-sm"
-                        : "bg-white text-[#17320f] border border-[#e8ebd4] rounded-bl-sm"
+                        : "bg-white text-[#242329] border border-[#e8e7ec] rounded-bl-sm"
                         }`}
                     >
                       <p>{msg.content}</p>

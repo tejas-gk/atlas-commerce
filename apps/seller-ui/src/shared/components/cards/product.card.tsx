@@ -50,7 +50,7 @@ const ProductCard = ({ product }: { product: any }) => {
           href={`${process.env.NEXT_PUBLIC_USER_UI_LINK}/product/${product?.slug}`}
           className="block mt-1"
         >
-          <h3 className="text-md font-semibold text-[#17320f] truncate">
+          <h3 className="text-md font-semibold text-[#242329] truncate">
             {product?.title}
           </h3>
         </Link>
@@ -66,7 +66,7 @@ const ProductCard = ({ product }: { product: any }) => {
         {/* Pricing Section */}
         <div className="flex items-center justify-between mt-2">
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-[#17320f]">
+            <span className="text-lg font-bold text-[#242329]">
               ${product?.sale_price}
             </span>
             <span className="text-sm text-[#8b916a] line-through">
@@ -83,7 +83,7 @@ const ProductCard = ({ product }: { product: any }) => {
 
         {/* Event Dates */}
         {startingDate && endingDate && (
-          <div className="text-sm text-[#556244] mt-2">
+          <div className="text-sm text-[#55515f] mt-2">
             <p>
               Offer Running: {startingDate} - {endingDate}
             </p>

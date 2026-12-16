@@ -25,46 +25,46 @@ const AnalyticsModal = ({ product, onClose }: any) => {
       <div className="bg-white p-6 rounded-lg w-[400px] shadow-lg">
         {/* Title */}
         <div className="flex justify-between items-center">
-          <h3 className="text-xl text-[#17320f]">{product.title} Analytics</h3>
-          <button onClick={onClose} className="text-[#687259] hover:text-[#17320f]">
+          <h3 className="text-xl text-[#242329]">{product.title} Analytics</h3>
+          <button onClick={onClose} className="text-[#74727d] hover:text-[#242329]">
             <X size={22} />
           </button>
         </div>
 
         {/* Analytics Metrics */}
         <div className="mt-4 space-y-3">
-          <div className="flex justify-between items-center text-[#556244]">
+          <div className="flex justify-between items-center text-[#55515f]">
             <span className="flex items-center gap-2">
               <Eye size={18} className="text-blue-500" /> Views
             </span>
-            <span className="text-[#17320f] font-semibold">
+            <span className="text-[#242329] font-semibold">
               {analytics?.views || 0}
             </span>
           </div>
 
-          <div className="flex justify-between items-center text-[#556244]">
+          <div className="flex justify-between items-center text-[#55515f]">
             <span className="flex items-center gap-2">
               <ShoppingCart size={18} className="text-amber-500" /> Cart Adds
             </span>
-            <span className="text-[#17320f] font-semibold">
+            <span className="text-[#242329] font-semibold">
               {analytics?.cartAdds || 0}
             </span>
           </div>
 
-          <div className="flex justify-between items-center text-[#556244]">
+          <div className="flex justify-between items-center text-[#55515f]">
             <span className="flex items-center gap-2">
               <Heart size={18} className="text-pink-500" /> Wishlist Adds
             </span>
-            <span className="text-[#17320f] font-semibold">
+            <span className="text-[#242329] font-semibold">
               {analytics?.wishListAdds || 0}
             </span>
           </div>
 
-          <div className="flex justify-between items-center text-[#556244]">
+          <div className="flex justify-between items-center text-[#55515f]">
             <span className="flex items-center gap-2">
               <CheckCircle size={18} className="text-green-500" /> Purchases
             </span>
-            <span className="text-[#17320f] font-semibold">
+            <span className="text-[#242329] font-semibold">
               {analytics?.purchases || 0}
             </span>
           </div>
