@@ -55,7 +55,7 @@ const GeographicalMap: React.FC = () => {
                 >
                     <defs>
                         <pattern id="mapdots" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
-                            <circle cx="1.5" cy="1.5" r="1.5" fill="#17320f" />
+                            <circle cx="1.5" cy="1.5" r="1.5" fill="#242329" />
                         </pattern>
                     </defs>
                     <rect width="100%" height="100%" fill="url(#mapdots)" />
@@ -106,13 +106,13 @@ const GeographicalMap: React.FC = () => {
                             <Marker key={v.name} coordinates={v.coords}>
                                 <circle
                                     r={r + 2.5}
-                                    fill="#17320f"
+                                    fill="#242329"
                                     fillOpacity={0.1}
                                     stroke="none"
                                 />
                                 <circle
                                     r={r}
-                                    fill={isSel ? "#f59e0b" : "#17320f"}
+                                    fill={isSel ? "#f59e0b" : "#242329"}
                                     stroke="#fffef8"
                                     strokeWidth={1.5}
                                     style={{ cursor: "pointer", transition: "fill 0.15s ease" }}
@@ -134,7 +134,7 @@ const GeographicalMap: React.FC = () => {
 
                 {/* Active regions badge */}
                 <div className="absolute left-4 bottom-3 rounded-full border border-[#d0d8b4] bg-white/65 px-2.5 py-1 backdrop-blur-sm">
-                    <p className="text-[10px] font-semibold text-[#17320f]">{VISITORS.length} tracked regions · click to explore</p>
+                    <p className="text-[10px] font-semibold text-[#242329]">{VISITORS.length} tracked regions · click to explore</p>
                 </div>
             </div>
 
@@ -150,18 +150,18 @@ const GeographicalMap: React.FC = () => {
                     >
                         <div className="flex items-center justify-between px-4 py-3">
                             <div className="flex items-center gap-3">
-                                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#17320f] text-white">
+                                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#242329] text-white">
                                     <Globe size={15} />
                                 </div>
                                 <div>
-                                    <p className="text-[13px] font-bold text-[#17320f]">{selected.label}</p>
+                                    <p className="text-[13px] font-bold text-[#242329]">{selected.label}</p>
                                     <p className="text-[11px] text-muted-foreground">{selected.pct}% of total traffic</p>
                                 </div>
                             </div>
                             <div className="flex items-center gap-6">
                                 <div className="text-right">
                                     <p className="text-[10px] text-muted-foreground">Monthly visitors</p>
-                                    <p className="text-[15px] font-bold text-[#17320f]">{selected.users.toLocaleString()}</p>
+                                    <p className="text-[15px] font-bold text-[#242329]">{selected.users.toLocaleString()}</p>
                                 </div>
                                 <div className="flex h-5 w-32 overflow-hidden rounded-full bg-[#e4ead0]">
                                     <div
@@ -207,7 +207,7 @@ const GeographicalMap: React.FC = () => {
                                 }}
                             />
                         </div>
-                        <p className="w-7 shrink-0 text-right text-[11px] font-semibold text-[#17320f]">{c.pct}%</p>
+                        <p className="w-7 shrink-0 text-right text-[11px] font-semibold text-[#242329]">{c.pct}%</p>
                     </button>
                 ))}
             </div>
@@ -221,13 +221,13 @@ const GeographicalMap: React.FC = () => {
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 5, scale: 0.97 }}
                         transition={{ duration: 0.1, ease: "easeOut" }}
-                        className="fixed pointer-events-none z-[9999] min-w-[148px] rounded-2xl border border-[#dfe5be] bg-[#fffdf4] px-3.5 py-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.12)]"
+                        className="fixed pointer-events-none z-[9999] min-w-[148px] rounded-2xl border border-[#dfe5be] bg-[#ffffff] px-3.5 py-2.5 shadow-[0_6px_24px_rgba(0,0,0,0.12)]"
                         style={{ top: pos.y - 75, left: pos.x + 16 }}
                     >
-                        <p className="text-[12px] font-bold text-[#17320f]">{hovered.label}</p>
+                        <p className="text-[12px] font-bold text-[#242329]">{hovered.label}</p>
                         <div className="mt-1 space-y-0.5">
                             <p className="text-[11px] text-muted-foreground">
-                                <span className="font-semibold text-[#17320f]">{hovered.users.toLocaleString()}</span> visitors / mo
+                                <span className="font-semibold text-[#242329]">{hovered.users.toLocaleString()}</span> visitors / mo
                             </p>
                             <p className="text-[11px] text-muted-foreground">
                                 <span className="font-semibold text-[#86b81d]">{hovered.pct}%</span> of traffic

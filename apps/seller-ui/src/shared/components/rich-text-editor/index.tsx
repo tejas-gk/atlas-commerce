@@ -11,12 +11,12 @@ const RichTextEditor = ({
   onChange: (content: string) => void;
 }) => {
   const [editorValue, setEditorValue] = useState(value || ""); // Single state
-  const quillRef = useRef(false); 
+  const quillRef = useRef(false);
 
   useEffect(() => {
     if (!quillRef.current) {
       quillRef.current = true; // Mark as mounted
-  
+
       // 🔥 Fix: Ensure only one toolbar is present
       setTimeout(() => {
         document
@@ -29,7 +29,7 @@ const RichTextEditor = ({
       }, 100); // Short delay ensures Quill is fully initialized
     }
   }, []);
-  
+
   return (
     <div className="relative">
       {/* ✅ No duplicate Quill instance */}
@@ -58,7 +58,7 @@ const RichTextEditor = ({
           ],
         }}
         placeholder="Write a detailed product description here..."
-        className="bg-white border border-[#dde1bc] text-[#17320f] rounded-md"
+        className="bg-white border border-[#e8e7ec] text-[#242329] rounded-md"
         style={{
           minHeight: "250px",
         }}
@@ -67,35 +67,35 @@ const RichTextEditor = ({
       <style>
         {`
           .ql-toolbar {
-            background: #f7f8ea;
-            border-color: #dde1bc;
+            background: #f6f5f8;
+            border-color: #e8e7ec;
           }
           .ql-container {
             background: white !important;
-            border-color: #dde1bc;
-            color: #17320f;
+            border-color: #e8e7ec;
+            color: #242329;
           }
           .ql-picker {
-            color: #17320f!important;
+            color: #242329!important;
           }
           .ql-editor {
             min-height: 200px;
           }
           .ql-snow {
-            border-color: #dde1bc!important;
+            border-color: #e8e7ec!important;
           }
           .ql-editor.ql-blank::before {
             color: #8b916a !important;
           }
           .ql-picker-options {
             background: white !important;
-            color: #17320f !important;
+            color: #242329 !important;
           }
           .ql-picker-item {
-            color: #17320f !important;
+            color: #242329 !important;
           }
           .ql-stroke {
-            stroke: #17320f!important;
+            stroke: #242329!important;
           }
         `}
       </style>

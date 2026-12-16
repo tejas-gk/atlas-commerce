@@ -270,7 +270,7 @@ input:-webkit-autofill:focus {
 }
 
 .admin-shell {
-  color: #17320f;
+  color: #28252e;
   background: #f4f6f8;
 }
 
@@ -318,36 +318,36 @@ input:-webkit-autofill:focus {
    progressively moved to the shared component system. */
 .admin-shell main > div[class*="min-h-screen"] {
   background: transparent !important;
-  color: #26331f !important;
+  color: #39323f !important;
 }
 
 .admin-shell main h1,
 .admin-shell main h2,
 .admin-shell main h3 {
-  color: #17320f;
+  color: #28252e;
 }
 
 .admin-shell main div[class*="bg-gray-900"],
 .admin-shell main div[class*="bg-black/40"],
 .admin-shell main div[class*="bg-slate-900"] {
-  border: 1px solid #e5e8d2;
+  border: 1px solid #eae8ee;
   background: rgba(255, 255, 255, 0.94) !important;
   box-shadow: 0 4px 18px rgba(51, 64, 31, 0.05);
 }
 
 .admin-shell main input[class*="bg-transparent"] {
-  color: #26331f !important;
+  color: #39323f !important;
 }
 
 .admin-shell main > div[class*="min-h-screen"] .text-white,
 .admin-shell main > div[class*="min-h-screen"] .text-slate-200,
 .admin-shell main > div[class*="min-h-screen"] .text-slate-300 {
-  color: #26331f !important;
+  color: #39323f !important;
 }
 
 .admin-shell main > div[class*="min-h-screen"] .text-slate-400,
 .admin-shell main > div[class*="min-h-screen"] .text-gray-400 {
-  color: #737b69 !important;
+  color: #8b8294 !important;
 }
 
 .admin-shell main > div[class*="min-h-screen"] div[class*="bg-gray-900"] input,
@@ -356,24 +356,24 @@ input:-webkit-autofill:focus {
   > div[class*="min-h-screen"]
   div[class*="bg-slate-900"]
   input {
-  color: #26331f !important;
+  color: #39323f !important;
 }
 
 .admin-shell main table {
-  color: #35422e !important;
+  color: #4b4254 !important;
 }
 
 .admin-shell main thead {
-  background: #f7f8ed !important;
-  color: #7d856f !important;
+  background: #f7f7f8 !important;
+  color: #89818f !important;
 }
 
 .admin-shell main tbody tr {
-  border-color: #ecefdc !important;
+  border-color: #efedf3 !important;
 }
 
 .admin-shell main tbody tr:hover {
-  background: #fafbec !important;
+  background: #fcfaff !important;
 }
 
 .dark body {
@@ -402,8 +402,8 @@ input:-webkit-autofill:focus {
   background: #152117;
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
 }
-.dark .admin-card [class*="text-[#17320f]"],
-.dark .admin-card [class*="text-[#35422e]"] {
+.dark .admin-card [class*="text-[#28252e]"],
+.dark .admin-card [class*="text-[#4b4254]"] {
   color: #f0f5eb !important;
 }
 .dark .admin-card [class*="text-[#7c846d]"],

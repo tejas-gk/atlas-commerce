@@ -29,7 +29,7 @@ export const SalesChart = ({
         speed: 300,
       },
       fontFamily: "Poppins, sans-serif",
-      foreColor: "#687259",
+      foreColor: "#74727d",
       background: "transparent",
       toolbar: { show: false },
       zoom: { enabled: false },

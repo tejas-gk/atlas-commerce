@@ -345,7 +345,7 @@ const SellerPayments = () => {
       {/* Header */}
       <div className="seller-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Payments</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">Payments</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Track your earnings and transaction history</p>
         </div>
         <BreadCrumbs title="Payments" />
@@ -356,7 +356,7 @@ const SellerPayments = () => {
         {KPI_CARDS.map(({ label, value, badge, positive, spark }) => (
           <Card
             key={label}
-            className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]"
+            className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]"
           >
             <p className="text-[13px] font-medium text-[#888]">{label}</p>
             <div className="mt-1.5 flex items-end justify-between gap-2">
@@ -405,7 +405,7 @@ const SellerPayments = () => {
             onClick={handleExport}
             variant="outline"
             size="sm"
-            className="ml-auto h-9 gap-1.5 rounded-2xl border-[#dde1bc] bg-white px-3 text-xs hover:bg-[#f6f8ea]"
+            className="ml-auto h-9 gap-1.5 rounded-2xl border-[#e8e7ec] bg-white px-3 text-xs hover:bg-[#f6f8ea]"
           >
             <Download size={13} />
             Export CSV
@@ -476,7 +476,7 @@ const SellerPayments = () => {
                     size="icon"
                     onClick={() => table.previousPage()}
                     disabled={!table.getCanPreviousPage()}
-                    className="h-8 w-8 rounded-2xl border-[#dde1bc] bg-white hover:bg-[#f6f8ea]"
+                    className="h-8 w-8 rounded-2xl border-[#e8e7ec] bg-white hover:bg-[#f6f8ea]"
                   >
                     <ChevronLeft size={14} />
                   </Button>
@@ -485,7 +485,7 @@ const SellerPayments = () => {
                     size="icon"
                     onClick={() => table.nextPage()}
                     disabled={!table.getCanNextPage()}
-                    className="h-8 w-8 rounded-2xl border-[#dde1bc] bg-white hover:bg-[#f6f8ea]"
+                    className="h-8 w-8 rounded-2xl border-[#e8e7ec] bg-white hover:bg-[#f6f8ea]"
                   >
                     <ChevronRight size={14} />
                   </Button>

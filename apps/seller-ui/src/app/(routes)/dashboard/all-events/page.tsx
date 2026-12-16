@@ -217,7 +217,7 @@ export default function AllEventsPage() {
       {/* Header */}
       <div className="seller-page-header">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">All Events</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">All Events</h1>
           <p className="text-sm text-muted-foreground mt-0.5">Manage time-limited deals and flash events</p>
         </div>
         <Button asChild size="sm" className="h-10 gap-1.5 rounded-2xl border-0  px-4 font-semibold ">
@@ -230,7 +230,7 @@ export default function AllEventsPage() {
         {KPI_CARDS.map(({ label, value, badge, positive, spark }) => (
           <Card
             key={label}
-            className="rounded-[12px] border border-[#e8ebd4] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]"
+            className="rounded-[12px] border border-[#e8e7ec] bg-white p-5 shadow-[0_2px_8px_rgba(0,0,0,0.07)]"
           >
             <p className="text-[13px] font-medium text-[#888]">{label}</p>
             <div className="mt-1.5 flex items-end justify-between gap-2">

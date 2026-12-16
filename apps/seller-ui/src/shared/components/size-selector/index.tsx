@@ -5,7 +5,7 @@ const sizes = ["XS", "S", "M", "L", "XL", "XXL", "3XL"];
 const SizeSelector = ({ control, errors }: any) => {
   return (
     <div className="mt-2">
-      <label className="block font-semibold text-[#17320f] mb-1">Sizes</label>
+      <label className="block font-semibold text-[#242329] mb-1">Sizes</label>
       <Controller
         name="sizes"
         control={control}
@@ -27,7 +27,7 @@ const SizeSelector = ({ control, errors }: any) => {
                   }
                   className={`px-3 py-1 rounded-lg font-Poppins transition-colors ${isSelected
                       ? " text-white border border-[#86b81d]"
-                      : "bg-[#f7f8ea] text-[#17320f] border border-[#dde1bc]"
+                      : "bg-[#f6f5f8] text-[#242329] border border-[#e8e7ec]"
                     }`}
                 >
                   {size}

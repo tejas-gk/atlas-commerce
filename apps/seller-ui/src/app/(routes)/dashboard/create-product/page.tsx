@@ -91,7 +91,7 @@ const Page = () => {
       try {
         const res = await axiosInstance.get(
           "/product/api/get-categories",
-          isProtected
+          isProtected,
         );
         return res.data;
       } catch (error) {
@@ -108,7 +108,7 @@ const Page = () => {
     queryFn: async () => {
       const res = await axiosInstance.get(
         "/product/api/get-discount-codes",
-        isProtected
+        isProtected,
       );
       return res?.data?.discount_codes || [];
     },
@@ -141,7 +141,9 @@ const Page = () => {
     <form className="w-full pb-8" onSubmit={handleSubmit(onSubmit)}>
       <div className="seller-page-header mb-6">
         <div>
-          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#17320f]">Create Product</h1>
+          <h1 className="text-3xl font-extrabold tracking-[-0.05em] text-[#242329]">
+            Create Product
+          </h1>
           <BreadCrumbs title="Create Product" />
         </div>
         <Button
@@ -153,10 +155,15 @@ const Page = () => {
         </Button>
       </div>
 
-      <div className="flex gap-6 items-start">
-        <div className="w-[35%] shrink-0">
+      <div className="atlas-product-editor flex flex-col gap-8 items-start lg:flex-row">
+        <div className="atlas-product-preview w-full shrink-0 lg:order-2 lg:w-[42%] lg:sticky lg:top-24">
           <div className="seller-panel rounded-[30px] p-5">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">Product Images</p>
+            <div className="mb-5">
+              <h2 className="text-lg font-semibold">Product preview</h2>
+              <p className="mt-1 text-xs text-muted-foreground">
+                Add images and review how your product will appear.
+              </p>
+            </div>
             {images?.length > 0 && (
               <ImagePlaceHolder
                 size="765 x 850"
@@ -167,6 +174,23 @@ const Page = () => {
                 index={0}
               />
             )}
+            <div className="atlas-product-summary">
+              <p className="atlas-eyebrow">{watch("brand") || "YOUR BRAND"}</p>
+              <h2>{watch("title") || "Your product title"}</h2>
+              <p>
+                {watch("short_description") ||
+                  "A short description helps customers understand what makes your product special."}
+              </p>
+              <strong>
+                {new Intl.NumberFormat("en-US", {
+                  style: "currency",
+                  currency: "USD",
+                }).format(
+                  Number(watch("sale_price") || watch("regular_price") || 0),
+                )}
+              </strong>
+              <span>{Number(watch("stock") || 0)} units in stock</span>
+            </div>
             <div className="grid grid-cols-2 gap-3 mt-4">
               {images.slice(1).map((_, index) => (
                 <ImagePlaceHolder
@@ -183,24 +207,36 @@ const Page = () => {
           </div>
         </div>
 
-        <div className="flex-1 min-w-0 space-y-5">
+        <div className="flex-1 min-w-0 w-full space-y-5 lg:order-1">
           <div className="seller-panel rounded-[30px] p-5">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">Product Details</p>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
+              Product Details
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Product Title *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Product Title *
+                </Label>
                 <Input
                   placeholder="Enter product title"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("title", { required: "Title is required" })}
                 />
-                {errors.title && <p className="text-red-600 text-xs">{errors.title.message as string}</p>}
+                {errors.title && (
+                  <p className="text-red-600 text-xs">
+                    {errors.title.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Category *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Category *
+                </Label>
                 {isLoading ? (
-                  <p className="text-muted-foreground/60 text-xs h-9 flex items-center">Loading…</p>
+                  <p className="text-muted-foreground/60 text-xs h-9 flex items-center">
+                    Loading…
+                  </p>
                 ) : (
                   <Controller
                     name="category"
@@ -209,25 +245,38 @@ const Page = () => {
                     render={({ field }) => (
                       <select
                         {...field}
-                        className="w-full h-10 rounded-2xl border border-[#dde1bc] bg-white px-3 text-foreground text-sm outline-none transition-colors focus:border-lime-400"
+                        className="w-full h-10 rounded-2xl border border-[#e8e7ec] bg-white px-3 text-foreground text-sm outline-none transition-colors focus:border-lime-400"
                       >
-                        <option value="" className="bg-card">Select Category</option>
+                        <option value="" className="bg-card">
+                          Select Category
+                        </option>
                         {categories?.map((c: string) => (
-                          <option value={c} key={c} className="bg-card">{c}</option>
+                          <option value={c} key={c} className="bg-card">
+                            {c}
+                          </option>
                         ))}
                       </select>
                     )}
                   />
                 )}
-                {errors.category && <p className="text-red-600 text-xs">{errors.category.message as string}</p>}
+                {errors.category && (
+                  <p className="text-red-600 text-xs">
+                    {errors.category.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Short Description * <span className="text-muted-foreground/50">(max 150 words)</span></Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Short Description *{" "}
+                  <span className="text-muted-foreground/50">
+                    (max 150 words)
+                  </span>
+                </Label>
                 <Textarea
                   rows={5}
                   placeholder="Enter product description for quick view"
-                  className="resize-none rounded-[20px] border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="resize-none rounded-[20px] border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("short_description", {
                     required: "Description is required",
                     validate: (v) => {
@@ -236,11 +285,17 @@ const Page = () => {
                     },
                   })}
                 />
-                {errors.short_description && <p className="text-red-600 text-xs">{errors.short_description.message as string}</p>}
+                {errors.short_description && (
+                  <p className="text-red-600 text-xs">
+                    {errors.short_description.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Subcategory *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Subcategory *
+                </Label>
                 <Controller
                   name="subCategory"
                   control={control}
@@ -248,39 +303,64 @@ const Page = () => {
                   render={({ field }) => (
                     <select
                       {...field}
-                      className="w-full h-10 rounded-2xl border border-[#dde1bc] bg-white px-3 text-foreground text-sm outline-none transition-colors focus:border-lime-400"
+                      className="w-full h-10 rounded-2xl border border-[#e8e7ec] bg-white px-3 text-foreground text-sm outline-none transition-colors focus:border-lime-400"
                     >
-                      <option value="" className="bg-card">Select Subcategory</option>
+                      <option value="" className="bg-card">
+                        Select Subcategory
+                      </option>
                       {subcategories?.map((s: string) => (
-                        <option key={s} value={s} className="bg-card">{s}</option>
+                        <option key={s} value={s} className="bg-card">
+                          {s}
+                        </option>
                       ))}
                     </select>
                   )}
                 />
-                {errors.subCategory && <p className="text-red-600 text-xs">{errors.subCategory.message as string}</p>}
+                {errors.subCategory && (
+                  <p className="text-red-600 text-xs">
+                    {errors.subCategory.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Tags * <span className="text-muted-foreground/50">(comma separated)</span></Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Tags *{" "}
+                  <span className="text-muted-foreground/50">
+                    (comma separated)
+                  </span>
+                </Label>
                 <Input
                   placeholder="apple, flagship, new"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
-                  {...register("tags", { required: "Separate tags with a comma" })}
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
+                  {...register("tags", {
+                    required: "Separate tags with a comma",
+                  })}
                 />
-                {errors.tags && <p className="text-red-600 text-xs">{errors.tags.message as string}</p>}
+                {errors.tags && (
+                  <p className="text-red-600 text-xs">
+                    {errors.tags.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Warranty *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Warranty *
+                </Label>
                 <Input
                   placeholder="1 Year / No Warranty"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
-                  {...register("warranty", { required: "Warranty is required" })}
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
+                  {...register("warranty", {
+                    required: "Warranty is required",
+                  })}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Slug *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Slug *
+                </Label>
                 <div className="relative">
                   <Input
                     placeholder="product-slug"
@@ -290,7 +370,7 @@ const Page = () => {
                       formOnChange(e);
                     }}
                     value={watch("slug") ?? ""}
-                    className="h-10 rounded-2xl border-[#dde1bc] bg-white pr-10 focus-visible:border-lime-400"
+                    className="h-10 rounded-2xl border-[#e8e7ec] bg-white pr-10 focus-visible:border-lime-400"
                     {...restSlugProps}
                   />
                   <button
@@ -298,35 +378,65 @@ const Page = () => {
                     className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-xl  text-white transition-colors "
                     onClick={async () => {
                       const title = getValues("title");
-                      if (!title) { toast.error("Enter a title first"); return; }
-                      const rawSlug = title.toLowerCase().trim().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-");
+                      if (!title) {
+                        toast.error("Enter a title first");
+                        return;
+                      }
+                      const rawSlug = title
+                        .toLowerCase()
+                        .trim()
+                        .replace(/[^a-z0-9\s-]/g, "")
+                        .replace(/\s+/g, "-")
+                        .replace(/-+/g, "-");
                       try {
-                        const res = await axiosInstance.post("/product/api/slug-validator", { slug: rawSlug });
+                        const res = await axiosInstance.post(
+                          "/product/api/slug-validator",
+                          { slug: rawSlug },
+                        );
                         const { available, suggestedSlug } = res.data;
-                        if (available) { setValue("slug", rawSlug); toast.success("Slug available!"); }
-                        else if (suggestedSlug) { setValue("slug", suggestedSlug); toast.info("Suggested slug applied."); }
-                        else { toast.error("Slug taken, try editing it."); }
-                      } catch { toast.error("Failed to validate slug."); }
+                        if (available) {
+                          setValue("slug", rawSlug);
+                          toast.success("Slug available!");
+                        } else if (suggestedSlug) {
+                          setValue("slug", suggestedSlug);
+                          toast.info("Suggested slug applied.");
+                        } else {
+                          toast.error("Slug taken, try editing it.");
+                        }
+                      } catch {
+                        toast.error("Failed to validate slug.");
+                      }
                     }}
                   >
                     <Wand2 size={12} />
                   </button>
                 </div>
-                {errors.slug && <p className="text-red-600 text-xs">{errors.slug.message as string}</p>}
+                {errors.slug && (
+                  <p className="text-red-600 text-xs">
+                    {errors.slug.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Brand</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Brand
+                </Label>
                 <Input
                   placeholder="Apple"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("brand")}
                 />
               </div>
             </div>
 
             <div className="mt-4 space-y-1.5">
-              <Label className="text-xs font-medium text-muted-foreground">Detailed Description * <span className="text-muted-foreground/50">(min 100 words)</span></Label>
+              <Label className="text-xs font-medium text-muted-foreground">
+                Detailed Description *{" "}
+                <span className="text-muted-foreground/50">
+                  (min 100 words)
+                </span>
+              </Label>
               <Controller
                 name="detailed_description"
                 control={control}
@@ -338,18 +448,25 @@ const Page = () => {
                   // },
                 }}
                 render={({ field }) => (
-                  <RichTextEditor value={field.value} onChange={field.onChange} />
+                  <RichTextEditor
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
                 )}
               />
               {errors.detailed_description && (
-                <p className="text-red-600 text-xs">{errors.detailed_description.message as string}</p>
+                <p className="text-red-600 text-xs">
+                  {errors.detailed_description.message as string}
+                </p>
               )}
             </div>
           </div>
 
           <div className="seller-panel rounded-[30px] p-5">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">Variants &amp; Properties</p>
-            <div className="grid grid-cols-2 gap-x-6 gap-y-4">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
+              Variants &amp; Properties
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
               <div className="space-y-4">
                 <ColorSelector control={control} errors={errors} />
                 <CustomSpecifications control={control} errors={errors} />
@@ -362,49 +479,66 @@ const Page = () => {
           </div>
 
           <div className="seller-panel rounded-[30px] p-5">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">Pricing &amp; Inventory</p>
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground/60">
+              Pricing &amp; Inventory
+            </p>
             <div className="grid grid-cols-3 gap-x-6 gap-y-4">
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Regular Price</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Regular Price
+                </Label>
                 <Input
                   type="number"
                   placeholder="0"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("regular_price", {
                     valueAsNumber: true,
                     min: { value: 1, message: "Must be at least 1" },
                     validate: (v) => !isNaN(v) || "Numbers only",
                   })}
                 />
-                {errors.regular_price && <p className="text-red-600 text-xs">{errors.regular_price.message as string}</p>}
+                {errors.regular_price && (
+                  <p className="text-red-600 text-xs">
+                    {errors.regular_price.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Sale Price *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Sale Price *
+                </Label>
                 <Input
                   type="number"
                   placeholder="0"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("sale_price", {
                     required: "Sale price is required",
                     valueAsNumber: true,
                     min: { value: 1, message: "Must be at least 1" },
                     validate: (v) => {
                       if (isNaN(v)) return "Numbers only";
-                      if (regularPrice && v >= regularPrice) return "Must be less than regular price";
+                      if (regularPrice && v >= regularPrice)
+                        return "Must be less than regular price";
                       return true;
                     },
                   })}
                 />
-                {errors.sale_price && <p className="text-red-600 text-xs">{errors.sale_price.message as string}</p>}
+                {errors.sale_price && (
+                  <p className="text-red-600 text-xs">
+                    {errors.sale_price.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Stock *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Stock *
+                </Label>
                 <Input
                   type="number"
                   placeholder="100"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("stock", {
                     required: "Stock is required",
                     valueAsNumber: true,
@@ -417,70 +551,101 @@ const Page = () => {
                     },
                   })}
                 />
-                {errors.stock && <p className="text-red-600 text-xs">{errors.stock.message as string}</p>}
+                {errors.stock && (
+                  <p className="text-red-600 text-xs">
+                    {errors.stock.message as string}
+                  </p>
+                )}
               </div>
 
-              <div className="col-span-2 space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Video URL <span className="text-muted-foreground/50">(YouTube embed)</span></Label>
+              <div className="sm:col-span-2 space-y-1.5">
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Video URL{" "}
+                  <span className="text-muted-foreground/50">
+                    (YouTube embed)
+                  </span>
+                </Label>
                 <Input
                   placeholder="https://www.youtube.com/embed/xyz123"
-                  className="h-10 rounded-2xl border-[#dde1bc] bg-white focus-visible:border-lime-400"
+                  className="h-10 rounded-2xl border-[#e8e7ec] bg-white focus-visible:border-lime-400"
                   {...register("video_url", {
                     pattern: {
-                      value: /^https:\/\/(www\.)?youtube\.com\/embed\/[a-zA-Z0-9_-]+$/,
-                      message: "Use format: https://www.youtube.com/embed/xyz123",
+                      value:
+                        /^https:\/\/(www\.)?youtube\.com\/embed\/[a-zA-Z0-9_-]+$/,
+                      message:
+                        "Use format: https://www.youtube.com/embed/xyz123",
                     },
                   })}
                 />
-                {errors.video_url && <p className="text-red-600 text-xs">{errors.video_url.message as string}</p>}
+                {errors.video_url && (
+                  <p className="text-red-600 text-xs">
+                    {errors.video_url.message as string}
+                  </p>
+                )}
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-xs font-medium text-muted-foreground">Cash on Delivery *</Label>
+                <Label className="text-xs font-medium text-muted-foreground">
+                  Cash on Delivery *
+                </Label>
                 <select
                   {...register("cash_on_delivery", { required: "Required" })}
                   defaultValue="yes"
-                  className="w-full h-10 rounded-2xl border border-[#dde1bc] bg-white px-3 text-foreground text-sm outline-none transition-colors focus:border-lime-400"
+                  className="w-full h-10 rounded-2xl border border-[#e8e7ec] bg-white px-3 text-foreground text-sm outline-none transition-colors focus:border-lime-400"
                 >
-                  <option value="yes" className="bg-card">Yes</option>
-                  <option value="no" className="bg-card">No</option>
+                  <option value="yes" className="bg-card">
+                    Yes
+                  </option>
+                  <option value="no" className="bg-card">
+                    No
+                  </option>
                 </select>
               </div>
             </div>
 
             {/* Discount Codes */}
             <div className="mt-4 space-y-2">
-              <Label className="text-xs font-medium text-muted-foreground">Discount Codes <span className="text-muted-foreground/50">(optional)</span></Label>
+              <Label className="text-xs font-medium text-muted-foreground">
+                Discount Codes{" "}
+                <span className="text-muted-foreground/50">(optional)</span>
+              </Label>
               {discountLoading ? (
-                <p className="text-muted-foreground/60 text-xs">Loading codes…</p>
+                <p className="text-muted-foreground/60 text-xs">
+                  Loading codes…
+                </p>
               ) : discountCodes?.length === 0 ? (
-                <p className="text-muted-foreground/50 text-xs">No discount codes available.</p>
+                <p className="text-muted-foreground/50 text-xs">
+                  No discount codes available.
+                </p>
               ) : (
                 <div className="flex flex-wrap gap-2">
                   {discountCodes?.map((code: any) => (
                     <button
                       key={code.id}
                       type="button"
-                      className={`rounded-xl border px-3 py-1 text-xs font-semibold transition-colors ${watch("discountCodes")?.includes(code.id)
-                        ? "border-lime-400 bg-lime-500 text-white"
-                        : "border-[#dde1bc] bg-white text-muted-foreground hover:border-[#cdd48e] hover:text-foreground"
-                        }`}
+                      className={`rounded-xl border px-3 py-1 text-xs font-semibold transition-colors ${
+                        watch("discountCodes")?.includes(code.id)
+                          ? "border-lime-400 bg-violet-500 text-white"
+                          : "border-[#e8e7ec] bg-white text-muted-foreground hover:border-[#cdd48e] hover:text-foreground"
+                      }`}
                       onClick={() => {
                         const cur = watch("discountCodes") || [];
                         setValue(
                           "discountCodes",
-                          cur.includes(code.id) ? cur.filter((id: string) => id !== code.id) : [...cur, code.id]
+                          cur.includes(code.id)
+                            ? cur.filter((id: string) => id !== code.id)
+                            : [...cur, code.id],
                         );
                       }}
                     >
-                      {code?.public_name} ({code.discountValue}{code.discountType === "percentage" ? "%" : "$"})
+                      {code?.public_name} ({code.discountValue}
+                      {code.discountType === "percentage" ? "%" : "$"})
                     </button>
                   ))}
                 </div>
               )}
             </div>
           </div>
-
         </div>
       </div>
     </form>
@@ -488,4 +653,3 @@ const Page = () => {
 };
 
 export default Page;
-

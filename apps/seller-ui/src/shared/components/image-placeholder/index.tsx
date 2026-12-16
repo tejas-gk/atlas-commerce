@@ -46,7 +46,7 @@ const ImagePlaceHolder = ({
     <div
       className={`relative ${
         small ? "h-[180px]" : "h-[450px]"
-      } w-full cursor-pointer bg-[#f7f8ea] border border-[#dde1bc] rounded-lg flex flex-col justify-center items-center`}
+      } w-full cursor-pointer bg-[#f6f5f8] border border-[#e8e7ec] rounded-lg flex flex-col justify-center items-center`}
     >
       <label
         htmlFor={`image-upload-${index}`}
@@ -61,14 +61,14 @@ const ImagePlaceHolder = ({
         ) : (
           <>
             <p
-              className={`text-[#556244] ${
+              className={`text-[#55515f] ${
                 small ? "text-xl" : "text-4xl"
               } font-semibold`}
             >
               {size}
             </p>
             <p
-              className={`text-[#687259] ${
+              className={`text-[#74727d] ${
                 small ? "text-sm" : "text-lg"
               } pt-2 text-center`}
             >

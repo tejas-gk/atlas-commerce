@@ -36,14 +36,14 @@ const SidebarItem = ({ icon, title, isActive, href }: Props) => {
   return (
     <Link href={href} onClick={handleClick} className="my-2 block">
       <div
-        className={`flex gap-2 w-full min-h-12 h-full items-center px-[13px] rounded-2xl cursor-pointer transition hover:bg-[#f7f8ea] ${
+        className={`flex gap-2 w-full min-h-12 h-full items-center px-[13px] rounded-2xl cursor-pointer transition hover:bg-[#f6f5f8] ${
           isActive
-            ? "scale-[.98] bg-white border border-lime-300/70 shadow-[0_12px_28px_rgba(132,178,31,0.12)] hover:!bg-white"
+            ? "scale-[.98] bg-white border border-violet-300/70 shadow-[0_12px_28px_rgba(132,178,31,0.12)] hover:!bg-white"
             : ""
         }`}
       >
         {icon}
-        <h5 className="text-[#17320f] text-lg">{title}</h5>
+        <h5 className="text-[#242329] text-lg">{title}</h5>
       </div>
     </Link>
   );
